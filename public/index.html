@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kockoví hrdinovia">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -109,8 +110,20 @@
     -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 5px 5px 0 #000; pointer-events: none; text-align: center; display: none; white-space: nowrap; }
   #banner small { display: block; font-size: 26px; color: #fff; -webkit-text-stroke: 2px #000; }
 
+  .fsj { position: absolute; top: 10px; right: 10px; font: inherit; font-weight: 800; font-size: 12px; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; cursor: pointer; z-index: 1; }
+  .fsj:focus-visible, #fsBtn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  #fsBtn { font-size: 15px !important; line-height: 1; padding: 2px 8px !important; }
+  body.fs-on .fsj, body.fs-on #fsBtn, body.standalone .fsj, body.standalone #fsBtn { display: none; }
+  #fsHint { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: #0008; padding: 16px; }
+  #fsHint[hidden] { display: none; }
+  #fsHint .box { background: var(--panel); border: 4px solid var(--ink); border-radius: 14px; box-shadow: 0 6px 0 var(--ink); padding: 14px 20px 16px; max-width: 420px; font-size: 15px; line-height: 1.5; }
+  #fsHint h3 { margin: 0 0 6px; font-size: 20px; }
+  #fsHint ol { margin: 6px 0; padding-left: 22px; }
+  #fsHint button { margin-top: 8px; font: inherit; font-weight: 800; padding: 7px 18px; border: 3px solid var(--ink); border-radius: 10px; background: var(--yellow); cursor: pointer; }
+  @media (max-height: 480px) { .fsj { top: 6px; right: 6px; font-size: 11px; padding: 3px 8px; } }
+  @media (max-width: 640px) { .fsj span { display: none; } .fsj { font-size: 16px; padding: 2px 8px; } .title { padding: 0 30px; } }
   #join { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #0006; padding: 16px; overflow: auto; }
-  .panel { background: var(--panel); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 8px 0 var(--ink); padding: 20px 24px; width: min(760px, 100%); }
+  .panel { position: relative; background: var(--panel); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 8px 0 var(--ink); padding: 20px 24px; width: min(760px, 100%); }
   .title { font-size: 44px; font-weight: 900; margin: 0; text-align: center; letter-spacing: 1px; color: var(--red); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--yellow); }
   .sub { text-align: center; margin: 4px 0 16px; color: var(--muted); font-size: 14px; }
   .field { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
@@ -272,7 +285,7 @@
 <canvas id="c"></canvas>
 <div id="labels"></div>
 <div id="fx"></div>
-<div id="top"><span id="topInfo">Pripravte sa…</span><span id="onl" hidden></span><button id="pauseBtn" type="button">⏸ Pauza (P)</button></div>
+<div id="top"><span id="topInfo">Pripravte sa…</span><span id="onl" hidden></span><button id="fsBtn" type="button" title="Celá obrazovka (F)" aria-label="Celá obrazovka">⛶</button><button id="pauseBtn" type="button">⏸ Pauza (P)</button></div>
 <div id="phase"></div>
 <div id="pause"><div class="box" id="pauseBox"></div></div>
 <div id="feed"></div>
@@ -283,7 +296,8 @@
   <kbd>Medzerník</kbd> – skok<br>
   <kbd>J</kbd> – úder rukou &nbsp; <kbd>K</kbd> – kop nohou<br>
   <kbd>L</kbd> (držať) – blok<br>
-  <kbd>P</kbd> / <kbd>Esc</kbd> – pauza
+  <kbd>P</kbd> / <kbd>Esc</kbd> – pauza<br>
+  <kbd>F</kbd> – celá obrazovka
   <h4 style="margin-top:6px">Kombá</h4>
   <kbd>J</kbd><kbd>J</kbd><kbd>J</kbd> – trojúder (posledný je silný)<br>
   <kbd>J</kbd> → <kbd>K</kbd> – úder + otočkový kop<br>
@@ -293,6 +307,11 @@
   <div class="small">Z neba padajú na padákoch <b>zbrane</b> 🔨⚔️🔫🚀 a <b>superschopnosti</b> ⚡🛡️💪❤️ – prejdi cez ne a zober ich. Zbraň použiješ úderom <kbd>J</kbd>. Hra má 3 kolá po 30 s, vyhráva najviac K.O. <kbd>H</kbd> skryje tento panel.</div>
 </div>
 <div id="banner"></div>
+<div id="fsHint" hidden><div class="box">
+  <h3>Celá obrazovka</h3>
+  <div id="fsHintText"></div>
+  <button type="button" id="fsHintOk">Rozumiem</button>
+</div></div>
 <div id="touch">
   <div id="stickZone"></div>
   <div id="stick"><div id="knob"></div></div>
@@ -308,6 +327,7 @@
 
 <div id="join">
   <div class="panel">
+    <button type="button" class="fsj" id="fsJoin" aria-label="Celá obrazovka">⛶<span> Celá obrazovka</span></button>
     <h1 class="title">KOCKOVÍ HRDINOVIA</h1>
     <p class="sub" id="sub">Bojová aréna pre 1 – 4 hráčov: 3 kolá po 30 sekúnd, každé na inej mape. Vyber si hrdinu!</p>
     <div class="field"><label for="name">Tvoje meno:</label><input id="name" maxlength="16" placeholder="napr. Matúš"></div>
@@ -1462,10 +1482,47 @@ document.getElementById('go').onclick = () => {
   goFullscreen();
 };
 function goFullscreen() {
-  if (!IS_TOUCH) return;   // na mobile skús celú obrazovku a zamknúť na šírku (nie všade to ide)
-  try { const el = document.documentElement; const r = el.requestFullscreen && el.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
-  try { const r = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+  if (!IS_TOUCH) return;   // na mobile skús celú obrazovku pri štarte (nie všade to ide)
+  enterFullscreen(false);
 }
+
+// ================= CELÁ OBRAZOVKA =================
+const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+const isStandalone = () => (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches)) || navigator.standalone === true;
+const isIOS = /iPhone|iPod/.test(navigator.userAgent) || (/iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+function fsHint(kind) {
+  const t = document.getElementById('fsHintText');
+  if (kind === 'ios') t.innerHTML = 'iPhone v prehliadači celú obrazovku nedovolí. Hru si dáš na celú obrazovku takto:<ol>'
+    + '<li>Otvor hru v <b>Safari</b> na adrese <b>kockovi-hrdinovia.onrender.com</b></li>'
+    + '<li>Ťukni na <b>Zdieľať</b> (štvorček so šípkou) → <b>Pridať na plochu</b></li>'
+    + '<li>Hru odteraz spúšťaj <b>ikonou na ploche</b> – pôjde na celú obrazovku.</li></ol>';
+  else t.innerHTML = 'Tu prehliadač celú obrazovku nepovolil.' + (OFFLINE_BUILD
+    ? ' Otvor hru priamo na adrese <b>kockovi-hrdinovia.onrender.com</b> a ťukni na ⛶ tam.'
+    : ' Skús to v Chrome alebo Edge, prípadne si hru pridaj na plochu telefónu (menu ⋮ → Pridať na plochu).');
+  document.getElementById('fsHint').hidden = false;
+}
+document.getElementById('fsHintOk').onclick = () => { document.getElementById('fsHint').hidden = true; };
+function enterFullscreen(showHelp) {
+  const el = document.documentElement;
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  const lock = () => { try { const r = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if (r && r.catch) r.catch(() => {}); } catch (e) {} };
+  if (!req || document.fullscreenEnabled === false && !el.webkitRequestFullscreen) { if (showHelp) fsHint(isIOS ? 'ios' : 'blocked'); return; }
+  try {
+    const r = req.call(el, { navigationUI: 'hide' });
+    if (r && r.then) r.then(lock, () => { if (showHelp) fsHint(isIOS ? 'ios' : 'blocked'); });
+    else lock();
+  } catch (e) { if (showHelp) fsHint(isIOS ? 'ios' : 'blocked'); }
+}
+function toggleFullscreen() {
+  initAudio();
+  if (isFs()) { const ex = document.exitFullscreen || document.webkitExitFullscreen; try { const r = ex && ex.call(document); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+  else enterFullscreen(true);
+}
+function fsChanged() { document.body.classList.toggle('fs-on', isFs()); setTimeout(resize, 120); }
+document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged);
+if (isStandalone()) document.body.classList.add('standalone');
+document.getElementById('fsBtn').onclick = (e) => { e.currentTarget.blur(); toggleFullscreen(); };
+document.getElementById('fsJoin').onclick = (e) => { e.currentTarget.blur(); toggleFullscreen(); };
 
 // ================= ONLINE HRA CEZ LINK (bez počítača) =================
 // Kto má otvorený rovnaký link, je v jednej „miestnosti“. Jeden telefón je hostiteľ (počíta hru),
@@ -1787,6 +1844,7 @@ window.addEventListener('keydown', (e) => {
   if (!joined) { if (e.code === 'Enter' && !document.getElementById('go').disabled) document.getElementById('go').click(); return; }
   if (e.target && e.target.tagName === 'INPUT') return;
   initAudio();
+  if (e.code === 'KeyF') { e.preventDefault(); if (!e.repeat) toggleFullscreen(); return; }
   if (e.code === 'KeyP' || e.code === 'Escape') { e.preventDefault(); if (!e.repeat) togglePause(); return; }
   if (paused) { if (e.code === 'Space') e.preventDefault(); return; }
   if (MAP[e.code]) { e.preventDefault(); held.add(e.code); sendBits(); return; }

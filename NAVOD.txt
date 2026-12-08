@@ -72,6 +72,7 @@ OVLÁDANIE
   L (držať) ............ blok (zníži poškodenie o 80 %)
   P alebo Esc .......... pauza / pokračovať
   H .................... skryť/zobraziť nápovedu
+  F alebo ⛶ ............ celá obrazovka (na iPhone: Zdieľať → Pridať na plochu)
 
 KOMBÁ (kombinácie kláves)
   J, J, J .............. trojúder – tretí úder je silný a odhodí súpera
