@@ -64,6 +64,19 @@ ZBRANE A SUPERSCHOPNOSTI (padajú z neba na padáku)
     💪 Supersila ...... 8 s silnejšie údery aj zbrane
     ❤️ Lekárnička ..... +40 životov
 
+MINIHRA: KOCKOVÉ BOMBY
+  Na úvodnej obrazovke si vyberieš hru: 🥊 Kockoví hrdinovia (bojovka)
+  alebo 💣 Kockové bomby (minihra). Obe bežia na serveri naraz.
+  • Hracia plocha je mriežka: čierne kocky sú pevné, oranžové sa dajú rozbiť.
+  • Bombu položíš klávesom J, K alebo Medzerníkom (na mobile tlačidlo 💣 BOMBA).
+  • Bomba po chvíli vybuchne do kríža. Výbuch rozbije oranžové kocky
+    a vyradí každého, koho zasiahne – aj teba, tak rýchlo uhni!
+  • Výbuch odpáli aj ďalšie bomby v ceste (reťazová reakcia).
+  • Z rozbitých kociek padajú vylepšenia:
+      💣 viac bômb naraz   🔥 dlhší výbuch   ⚡ rýchlejší pohyb
+  • Kto zostane posledný, vyhrá kolo. Hrajú sa 3 kolá, vyhráva najviac výhier.
+  • Online je tiež čakáreň – zakladateľ spustí hru, keď sú aspoň 2 hráči.
+
 OVLÁDANIE
   W A S D / šípky ...... pohyb
   Medzerník ............ skok

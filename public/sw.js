@@ -1,6 +1,6 @@
 // Kockoví hrdinovia – offline pamäť aplikácie (najprv sieť, pri výpadku uložená verzia)
-const CACHE = 'kh-v5';
-const FILES = ['./', 'index.html', 'sim.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'kh-v6';
+const FILES = ['./', 'index.html', 'sim.js', 'bomb.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

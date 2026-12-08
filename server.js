@@ -6,6 +6,7 @@ const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
 const KH = require('./public/sim.js');
+const KHB = require('./public/bomb.js');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const PUB = path.join(__dirname, 'public');
@@ -77,35 +78,36 @@ server.on('upgrade', (req, sock) => {
   onConnection(new Conn(sock));
 });
 
-// ---------- Hra ----------
-const game = new KH.Game({ lobby: true });   // čakáreň: hru spustí ten, kto prišiel prvý; bez robotov
+// ---------- Hry ----------
+// Na serveri bežia naraz dve hry: bojovka „Kockoví hrdinovia“ a minihra „Kockové bomby“.
+// Každý si na úvodnej obrazovke vyberie, ktorú chce hrať.
+const games = { brawl: new KH.Game({ lobby: true }), bomb: new KHB.BombGame({ lobby: true }) };   // čakáreň, bez robotov
 const conns = new Set();
-let bot = null;
-
-function humans() { return [...game.players.values()].filter(p => !p.bot).length; }
-
-function manageBot() {}   // online hra je len pre ľudí – žiadni roboti
+const humans = (g) => [...g.players.values()].filter(p => !p.bot).length;
 
 function onConnection(c) {
-  if (conns.size >= 16) { c.send({ t: 'err', msg: 'Server je preplnený.' }); c.close(); return; }
+  if (conns.size >= 24) { c.send({ t: 'err', msg: 'Server je preplnený.' }); c.close(); return; }
+  c.mode = 'brawl';
   conns.add(c);
   c.send({ t: 'hello', max: KH.MAX_PLAYERS });
   c.onmessage = (txt) => {
     let m; try { m = JSON.parse(txt); } catch (e) { return; }
     if (!m || typeof m !== 'object') return;
+    if (m.t === 'mode') {   // výber hry pred vstupom
+      if (!c.player && (m.m === 'brawl' || m.m === 'bomb')) c.mode = m.m;
+      return;
+    }
+    const game = games[c.mode];
     if (m.t === 'join') {
       if (c.player) return;
       const hero = m.hero | 0;
       if (hero < 0 || hero > 4) return;   // 5 hrdinov (0–4)
-      if (humans() >= KH.MAX_PLAYERS) { c.send({ t: 'err', msg: 'Hra je plná – môžu hrať maximálne 4 hráči.' }); return; }
-      if (bot && humans() >= 1) { game.removePlayer(bot.id); bot = null; }
-      if (bot && bot.hero === hero) { game.removePlayer(bot.id); bot = null; }
+      if (humans(game) >= KH.MAX_PLAYERS) { c.send({ t: 'err', msg: 'Hra je plná – môžu hrať maximálne 4 hráči.' }); return; }
       if ([...game.players.values()].some(p => p.hero === hero)) { c.send({ t: 'err', msg: 'Túto postavu už má iný hráč. Vyber si inú.' }); return; }
       const name = String(m.name || '').replace(/[<>&"]/g, '').trim().slice(0, 16) || 'Hráč';
       c.player = game.addPlayer(name, hero, false);
       c.send({ t: 'welcome', id: c.player.id });
-      manageBot();
-      console.log('  + ' + name + ' sa pripojil (' + humans() + '/4)');
+      console.log('  + ' + name + ' sa pripojil do hry ' + c.mode + ' (' + humans(game) + '/4)');
     } else if (c.player) {
       if (m.t === 'in') game.input(c.player.id, m.k | 0);
       else if (m.t === 'start') game.startGame(c.player.id);
@@ -120,7 +122,7 @@ function onConnection(c) {
     conns.delete(c);
     if (c.player) {
       console.log('  - ' + c.player.name + ' odišiel');
-      game.removePlayer(c.player.id); c.player = null; manageBot();
+      games[c.mode].removePlayer(c.player.id); c.player = null;
     }
   };
 }
@@ -130,12 +132,15 @@ setInterval(() => {
   const now = process.hrtime.bigint();
   const dt = Math.min(0.05, Number(now - last) / 1e9);
   last = now;
-  game.step(dt);
+  for (const g of Object.values(games)) g.step(dt);
   if (++tick % 2 === 0) {
-    const snap = game.snapshot();
-    snap.w = [...conns].filter(c => !c.player).length;   // koľko ľudí má hru otvorenú, ale ešte si vyberá postavu
-    const msg = JSON.stringify(snap);
-    for (const c of conns) c.send(msg);
+    for (const [mode, g] of Object.entries(games)) {
+      const snap = g.snapshot();
+      snap.w = [...conns].filter(c => !c.player && c.mode === mode).length;   // kto si práve vyberá postavu
+      snap.gm = mode;
+      const msg = JSON.stringify(snap);
+      for (const c of conns) if (c.mode === mode) c.send(msg);
+    }
   }
 }, 1000 / 60);
 

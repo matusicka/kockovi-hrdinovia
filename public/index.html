@@ -99,10 +99,10 @@
   .card .sp.on { background: #e84118; box-shadow: 0 0 8px #ff9f1a; }
   .card.me { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
-  #help { position: fixed; left: 12px; top: 56px; background: #fffdf5ee; border: 3px solid var(--ink); border-radius: 10px; padding: 8px 12px;
+  #help, #helpB { position: fixed; left: 12px; top: 56px; background: #fffdf5ee; border: 3px solid var(--ink); border-radius: 10px; padding: 8px 12px;
     font-size: 12.5px; line-height: 1.5; box-shadow: 0 4px 0 var(--ink); max-width: 290px; display: none; }
   #help h4 { margin: 0 0 4px; font-size: 13px; }
-  #helpX { position: absolute; top: 4px; right: 6px; border: 0; background: none; font: 800 16px/1 system-ui, sans-serif; cursor: pointer; padding: 4px; color: var(--ink); }
+  .helpX { position: absolute; top: 4px; right: 6px; border: 0; background: none; font: 800 16px/1 system-ui, sans-serif; cursor: pointer; padding: 4px; color: var(--ink); }
   kbd { display: inline-block; min-width: 20px; text-align: center; padding: 0 5px; border: 2px solid var(--ink); border-bottom-width: 3px; border-radius: 4px; background: #fff; font: 700 11px/16px system-ui, sans-serif; }
   #help .small { color: var(--muted); font-size: 11px; margin-top: 4px; }
 
@@ -110,6 +110,37 @@
     -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 5px 5px 0 #000; pointer-events: none; text-align: center; display: none; white-space: nowrap; }
   #banner small { display: block; font-size: 26px; color: #fff; -webkit-text-stroke: 2px #000; }
 
+  .gamesel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
+  .gbtn { display: flex; gap: 10px; align-items: center; text-align: left; border: 3px solid var(--ink); border-radius: 12px; background: #fff; padding: 8px 12px; cursor: pointer; font: inherit; color: var(--ink); }
+  .gbtn .ge { font-size: 30px; line-height: 1; }
+  .gbtn b { display: block; font-size: 15px; } .gbtn small { color: var(--muted); font-size: 12px; }
+  .gbtn.on { outline: 4px solid var(--yellow); outline-offset: 2px; }
+  .gbtn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  body.touch .gbtn { padding: 5px 8px; } body.touch .gbtn .ge { font-size: 22px; } body.touch .gbtn b { font-size: 13px; }
+  .keys.kb, #helpB { display: none; }
+  body.mode-bomb .keys.kn { display: none; } body.mode-bomb .keys.kb { display: block; }
+  body.touch.mode-bomb .keys.kb { display: none; }
+  body.view-bomb .tag .hp { display: none; }
+  body.view-bomb .card .sp, body.view-bomb .card .bar { display: none; }
+  body.mode-bomb kbd { color: #1b1b1b; }
+  /* Kockové bomby – oranžovo-čierny vzhľad */
+  body.mode-bomb #join { background: #000c; }
+  body.mode-bomb .panel { background: #151515; color: #fff; border-color: #FF7A00; box-shadow: 0 8px 0 #FF7A00; }
+  body.mode-bomb .title { color: #FF7A00; -webkit-text-stroke: 0; text-shadow: none; letter-spacing: 0; }
+  body.mode-bomb .sub, body.mode-bomb .field label { color: #ddd; }
+  body.mode-bomb .gbtn, body.mode-bomb .hero, body.mode-bomb .mode, body.mode-bomb .fsj { background: #222; color: #fff; border-color: #555; }
+  body.mode-bomb .gbtn small, body.mode-bomb .hero span, body.mode-bomb .mode span { color: #bbb; }
+  body.mode-bomb .gbtn.on, body.mode-bomb .hero.sel, body.mode-bomb .mode.on { outline-color: #FF7A00; border-color: #FF7A00; background: #2c1a08; }
+  body.mode-bomb .go { background: #FF7A00; color: #000; border-color: #000; box-shadow: 0 5px 0 #000; }
+  body.mode-bomb .go[disabled] { background: #555; color: #999; }
+  body.mode-bomb .keys { background: #262626; color: #eee; }
+  body.mode-bomb .status { color: #ffb366; } body.mode-bomb .status.err { color: #ff7b7b; }
+  body.mode-bomb .online { background: #1f1a14; border-color: #FF7A00; color: #fff; } body.mode-bomb .online .p { background: #222; color: #fff; }
+  body.mode-bomb .srv summary, body.mode-bomb .modes .mnote, body.mode-bomb .modes .mh { color: #bbb; }
+  body.view-bomb #top { background: #FF7A00; border-color: #000; box-shadow: 0 4px 0 #000; color: #000; }
+  body.view-bomb #phase .lobby h3, body.view-bomb #phase .res h2 { color: #FF7A00; text-shadow: 2px 2px 0 #000; }
+  body.view-bomb .tb.kck, body.view-bomb .tb.jmp, body.view-bomb .tb.blk, body.view-bomb .tb.sup { display: none; }
+  body.view-bomb .tb.pch { width: 92px; height: 92px; background: #FF7A00; color: #000; font-size: 15px; -webkit-text-stroke: 0; }
   .fsj { position: absolute; top: 10px; right: 10px; font: inherit; font-weight: 800; font-size: 12px; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; cursor: pointer; z-index: 1; }
   .fsj:focus-visible, #fsBtn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
   #fsBtn { font-size: 15px !important; line-height: 1; padding: 2px 8px !important; }
@@ -204,7 +235,7 @@
   #rotate { position: fixed; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; background: #102a55f2; color: #fff; text-align: center; font-weight: 800; font-size: 20px; padding: 24px; }
   #rotate .ph { width: 70px; height: 120px; border: 5px solid #fff; border-radius: 14px; animation: rot 2s ease-in-out infinite; }
   @keyframes rot { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
-  body.touch #help { display: none !important; }
+  body.touch #help, body.touch #helpB { display: none !important; }
   body.touch #hud { bottom: auto; top: calc(46px + env(safe-area-inset-top, 0px)); gap: 5px; }
   body.touch #hud { opacity: .85; }
   body.touch .card { width: min(118px, 23vw); border-width: 2px; box-shadow: 0 2px 0 var(--ink); border-radius: 8px; }
@@ -290,7 +321,14 @@
 <div id="pause"><div class="box" id="pauseBox"></div></div>
 <div id="feed"></div>
 <div id="hud"></div>
-<div id="help"><button type="button" id="helpX" aria-label="Zavrieť nápovedu">✕</button>
+<div id="helpB" class="helpbox"><button type="button" class="helpX" aria-label="Zavrieť nápovedu">✕</button>
+  <h4>Kockové bomby</h4>
+  <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / šípky – pohyb<br>
+  <kbd>J</kbd> / <kbd>K</kbd> / <kbd>Medzerník</kbd> – polož bombu<br>
+  <kbd>P</kbd> pauza · <kbd>F</kbd> celá obrazovka
+  <div class="small">Výbuch ide do kríža. Oranžové kocky sa dajú rozbiť, čierne nie. Vylepšenia: 💣 viac bômb, 🔥 dlhší výbuch, ⚡ rýchlosť. Posledný živý vyhráva kolo. <kbd>H</kbd> skryje panel.</div>
+</div>
+<div id="help" class="helpbox"><button type="button" id="helpX" class="helpX" aria-label="Zavrieť nápovedu">✕</button>
   <h4>Ovládanie</h4>
   <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / šípky – pohyb<br>
   <kbd>Medzerník</kbd> – skok<br>
@@ -328,8 +366,12 @@
 <div id="join">
   <div class="panel">
     <button type="button" class="fsj" id="fsJoin" aria-label="Celá obrazovka">⛶<span> Celá obrazovka</span></button>
-    <h1 class="title">KOCKOVÍ HRDINOVIA</h1>
+    <h1 class="title" id="ttl">KOCKOVÍ HRDINOVIA</h1>
     <p class="sub" id="sub">Bojová aréna pre 1 – 4 hráčov: 3 kolá po 30 sekúnd, každé na inej mape. Vyber si hrdinu!</p>
+    <div class="gamesel" id="gamesel" role="group" aria-label="Výber hry">
+      <button type="button" class="gbtn" data-g="brawl"><span class="ge">🥊</span><span><b>Kockoví hrdinovia</b><small>bojovka v 3D aréne</small></span></button>
+      <button type="button" class="gbtn" data-g="bomb"><span class="ge">💣</span><span><b>Kockové bomby</b><small>minihra – zostaň posledný</small></span></button>
+    </div>
     <div class="field"><label for="name">Tvoje meno:</label><input id="name" maxlength="16" placeholder="napr. Matúš"></div>
     <div class="heroes" id="heroes"></div>
     <div id="modes" class="modes" hidden></div>
@@ -341,7 +383,11 @@
       <summary>Pripojiť sa na iný server</summary>
       <div class="field"><input id="srv" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="napr. https://nieco.trycloudflare.com alebo 192.168.1.20:3000"><button type="button" id="srvGo">Pripojiť</button></div>
     </details>
-    <div class="keys">
+    <div class="keys kb">
+      <b>Kockové bomby:</b> pohybuj sa <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> (na mobile joystickom), bombu položíš <kbd>J</kbd>, <kbd>K</kbd> alebo <kbd>Medzerníkom</kbd> (na mobile 💣).
+      Bomba vybuchne do kríža a rozbije oranžové kocky. Z kociek padajú vylepšenia: 💣 viac bômb, 🔥 väčší výbuch, ⚡ rýchlosť. Kto zostane posledný, vyhrá kolo. 3 kolá.
+    </div>
+    <div class="keys kn">
       <div class="k"><b>Ovládanie:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> pohyb · <kbd>Medzerník</kbd> skok · <kbd>J</kbd> úder · <kbd>K</kbd> kop · <kbd>L</kbd> blok · <kbd>P</kbd> pauza<br>
       <b>Kombá:</b> <kbd>J</kbd><kbd>J</kbd><kbd>J</kbd> trojúder · <kbd>J</kbd>→<kbd>K</kbd> úder+kop · <kbd>K</kbd><kbd>K</kbd> točený kop · skok+<kbd>K</kbd> skokový kop · <kbd>J</kbd>+<kbd>K</kbd> naraz SUPER úder<br>
       <b>Z neba padajú</b> zbrane 🔨⚔️🔫🚀 a superschopnosti ⚡🛡️💪❤️ – prejdi cez ne a zober ich. Zbraň použiješ úderom <kbd>J</kbd>.</div>
@@ -352,6 +398,7 @@
 </div>
 
 <script src="sim.js"></script>
+<script src="bomb.js"></script>
 <script>
 'use strict';
 const OFFLINE_BUILD = !!window.KH_OFFLINE;
@@ -427,6 +474,7 @@ const M4 = {
   RY(a) { const m = M4.id(), c = Math.cos(a), s = Math.sin(a); m[0] = c; m[2] = -s; m[8] = s; m[10] = c; return m; },
   RZ(a) { const m = M4.id(), c = Math.cos(a), s = Math.sin(a); m[0] = c; m[1] = s; m[4] = -s; m[5] = c; return m; },
   S(s) { const m = M4.id(); m[0] = m[5] = m[10] = s; return m; },
+  SN(x, y, z) { const m = M4.id(); m[0] = x; m[5] = y; m[10] = z; return m; },
   chain(...ms) { return ms.reduce((a, b) => M4.mul(a, b)); },
   persp(f, asp, n, fa) { const t = 1 / Math.tan(f / 2), m = new Float32Array(16); m[0] = t / asp; m[5] = t; m[10] = (fa + n) / (n - fa); m[11] = -1; m[14] = 2 * fa * n / (n - fa); return m; },
   look(e, t, u) {
@@ -521,7 +569,9 @@ function draw(mesh, M, tint = WHITE, flash = 0, alpha = 1) {
 // ================= PROSTREDIE (LEGO ARÉNA) =================
 const MAPS = KH.MAPS;
 let mapIdx = 0;
-function gAt(x, z, y) { return KH.groundAt(MAPS[mapIdx], x, z, y); }
+let GAME = 'brawl', viewMode = 'brawl', bombState = null;   // vybraná hra a hra, ktorá sa práve zobrazuje
+try { if (localStorage.getItem('kh_game') === 'bomb') GAME = 'bomb'; } catch (e) {}
+function gAt(x, z, y) { return viewMode === 'bomb' ? 0 : KH.groundAt(MAPS[mapIdx], x, z, y); }
 
 // vzhľad jednotlivých máp
 const THEMES = [
@@ -759,6 +809,7 @@ function poseFor(ds, now) {
     if (t < 0.28) { const k = t / 0.28; q.armR = 0.7 * k; q.lift = -0.18 * k; q.lean = 0.2 * k; q.legL = -0.3 * k; q.legR = 0.2 * k; }
     else { const k = strike(t, .28, .7); q.armR = -3.0 * Math.max(k, 0.3); q.armL = 0.3; q.lean = -0.1 * k; q.cape = 0.9; }
   }
+  if (a === 'place') { q.armR = -0.9; q.armL = -0.9; q.lean = 0.35; q.lift = -0.1; }
   const gun = ds.weapon === 'blaster' || ds.weapon === 'rocket';
   if (gun && !a && !air) { q.armR = -1.35; if (ds.weapon === 'rocket') { q.armL = -1.2; q.armLz = 0.5; } }
   if (a === 'shoot') { q.armR = -1.55 + Math.max(0, 0.25 - t) * 1.2; }
@@ -788,11 +839,49 @@ function drawFig(F, ds, q, flash, tint, weapon) {
   if (F.cape) draw(F.cape, M4.chain(B, M4.T(0, 0.92, -0.22), M4.RX(Math.min(1.3, q.cape))), tint, flash);
 }
 
+let BWORLD, BSOFT, BBOMB, BFLAME, BPU = {};
+function buildBombWorld() {   // Kockové bomby – mriežka v oranžovo-čiernom štýle
+  const g = new Geo(), C = KHB.COLS, R = KHB.ROWS, T = KHB.T;
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    const x = KHB.tx(c), z = KHB.tz(r);
+    const wall = r === 0 || c === 0 || r === R - 1 || c === C - 1 || (r % 2 === 0 && c % 2 === 0);
+    if (wall) {
+      g.box(x, 0.8, z, T - 0.04, 1.6, T - 0.04, '#232323');
+      for (const [dx, dz] of [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]]) g.stud(x + dx, 1.6, z + dz, '#333333', 8);
+    } else {
+      const col = (r + c) % 2 ? '#F4F4F4' : '#E4E4E4';
+      g.box(x, -0.2, z, T, 0.4, T, col);
+      for (const [dx, dz] of [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]]) g.stud(x + dx, 0, z + dz, col, 8);
+    }
+  }
+  g.box(0, -1.3, 0, C * T + 1.2, 1.8, R * T + 1.2, '#FF7A00');
+  g.box(0, -2.4, 0, 220, 0.4, 220, '#161616');
+  for (let x = -40; x <= 40; x += 2) for (let z = -38; z <= 30; z += 2) {
+    if (Math.abs(x) < C + 2 && Math.abs(z) < R + 2) continue;
+    g.stud(x, -2.2, z, ((x * 3 + z * 7) & 15) === 0 ? '#FF7A00' : '#262626', 6);
+  }
+  for (const [x, z, h] of [[-22, -19, 4], [22, -19, 3], [-24, 15, 2], [24, 14, 4], [0, -24, 2]]) {   // oranžovo-čierne veže
+    for (let l = 0; l < h; l++) g.box(x, -2.2 + l * 1.6 + 0.8, z, 3.2, 1.56, 3.2, l % 2 ? '#1b1b1b' : '#FF7A00');
+    g.stud(x - 0.6, -2.2 + h * 1.6, z - 0.6, '#FF7A00'); g.stud(x + 0.6, -2.2 + h * 1.6, z + 0.6, '#FF7A00');
+  }
+  return g.mesh();
+}
 let WORLDS, FIGS, SHADOW, SPARK = {}, DEBRIS = {}, WEAP = {}, POW = {}, PARA, RING, BUBBLE, PROJM = {};
 const ITYPES = KH.ITEM_TYPES, IDEF = KH.ITEMS;
 const EMO = { hammer: '🔨', sword: '⚔️', blaster: '🔫', rocket: '🚀', speed: '⚡', shield: '🛡️', power: '💪', heal: '❤️' };
 function initGfx() {
   WORLDS = MAPS.map((_, i) => buildWorld(i));
+  BWORLD = buildBombWorld();
+  BSOFT = new Geo().box(0, 0.78, 0, 1.88, 1.56, 1.88, '#FF7A00').box(0, 0.79, 0, 1.9, 0.08, 1.9, '#E06A00');
+  for (const [dx, dz] of [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]]) BSOFT.stud(dx, 1.56, dz, '#FF7A00', 8);
+  BSOFT = BSOFT.mesh();
+  BBOMB = new Geo().sphere(0, 0.72, 0, 0.7, 8, '#1b1b1b').cyl(0, 1.45, 0, 0.2, 0.18, 10, '#3A3A3A').cyl(0, 1.62, 0, 0.05, 0.22, 6, '#F2CD37')
+    .box(0.3, 1.0, 0.55, 0.14, 0.14, 0.05, '#FFFFFF').mesh();
+  BFLAME = new Geo().box(0, 0.55, 0, 1.95, 1.1, 1.95, '#FF7A00').box(0, 0.6, 0, 1.3, 1.4, 1.3, '#FFD23F').mesh();
+  const bp = (col, deco) => { const g = new Geo().cyl(0, 0.25, 0, 0.55, 0.5, 16, col).stud(0, 0.5, 0, col, 12); deco(g); return g.mesh(); };
+  BPU.bomb = bp('#1b1b1b', g => { g.sphere(0, 0.78, 0, 0.26, 6, '#FF7A00'); });
+  BPU.fire = bp('#FF7A00', g => { g.box(0, 0.25, 0.55, 0.2, 0.3, 0.03, '#FFD23F', { taper: 0.2 }); g.box(0, 0.2, 0.555, 0.1, 0.16, 0.03, '#C91A09', { taper: 0.2 }); });
+  BPU.speed = bp('#F2CD37', g => { g.box(0.05, 0.3, 0.55, 0.08, 0.22, 0.03, '#1b1b1b', { rz: -0.5 }); g.box(-0.05, 0.16, 0.55, 0.08, 0.22, 0.03, '#1b1b1b', { rz: -0.5 }); });
   FIGS = HEROES.map((_, i) => buildFig(i));
   SHADOW = new Geo().cyl(0, 0, 0, 0.6, 0.02, 16, '#000000').mesh();
   for (const c of ['#FFF4B0', '#FFB000', '#FFFFFF', '#7FDBFF', '#FF5A00', '#9A9A9A', '#F2CD37']) SPARK[c] = new Geo().box(0, 0, 0, 0.14, 0.14, 0.14, c).mesh();
@@ -901,6 +990,7 @@ function connectServer(addr) {
   let opened = false;
   const to = setTimeout(() => { if (!opened) { try { ws.close(); } catch (e) {} onNetFail(); } }, 5000);
   ws.onopen = () => {
+    if (GAME !== 'brawl') ws.send(JSON.stringify({ t: 'mode', m: GAME }));
     opened = true; clearTimeout(to); setStatus('Pripojené k serveru. Vyber si hrdinu!');
     document.getElementById('offline').style.display = 'none';
     if (addr) { try { localStorage.setItem('kh_srv', addr); } catch (e) {} }
@@ -921,7 +1011,7 @@ function onNetFail() {
 // offline režim – hra beží priamo v prehliadači, ty proti 3 robotom
 function startLocal() {
   if (curWs) { try { curWs.onclose = null; curWs.close(); } catch (e) {} curWs = null; }
-  const game = new KH.Game();
+  const game = GAME === 'bomb' ? new KHB.BombGame() : new KH.Game();
   net = {
     local: true,
     send(o) {
@@ -943,7 +1033,7 @@ function startLocal() {
   }, 1000 / 60);
   setStatus('Offline tréning: ty proti 3 robotom. Vyber si hrdinu!');
   document.getElementById('offline').style.display = 'none';
-  document.getElementById('sub').textContent = 'Offline tréning – ty proti trom robotom. Na hru s kamarátmi spusti server (start.bat).';
+  document.getElementById('sub').textContent = 'Offline tréning – ty proti trom robotom.';
   updateGo();
 }
 document.getElementById('offline').onclick = startLocal;
@@ -952,9 +1042,34 @@ try { srvIn.value = localStorage.getItem('kh_srv') || ''; } catch (e) {}
 document.getElementById('srvGo').onclick = () => { if (!joined) connectServer(srvIn.value); };
 if (OFFLINE_BUILD) document.getElementById('srvBox').style.display = 'none';
 
+function setGame(g) {
+  if (joined) return;
+  GAME = g === 'bomb' ? 'bomb' : 'brawl';
+  try { localStorage.setItem('kh_game', GAME); } catch (e) {}
+  document.body.classList.toggle('mode-bomb', GAME === 'bomb');
+  document.getElementById('ttl').textContent = GAME === 'bomb' ? 'KOCKOVÉ BOMBY' : 'KOCKOVÍ HRDINOVIA';
+  document.getElementById('sub').textContent = GAME === 'bomb'
+    ? 'Minihra pre 1 – 4 hráčov: kladieš bomby, rozbíjaš kocky a zbieraš vylepšenia. Posledný živý vyhráva kolo.'
+    : 'Bojová aréna pre 1 – 4 hráčov: 3 kolá po 30 sekúnd, každé na inej mape. Vyber si hrdinu!';
+  document.querySelectorAll('.gbtn').forEach(b => b.classList.toggle('on', b.dataset.g === GAME));
+  document.title = GAME === 'bomb' ? 'Kockové bomby' : 'Kockoví hrdinovia';
+  viewMode = GAME;
+  if (net && net.online && !net.room) {   // server: prepni sa na druhú hru
+    net.send({ t: 'mode', m: GAME });
+    for (const ds of disp.values()) ds.tag.remove();
+    disp.clear(); roster = []; lastState = null; bombState = null; onlineKey = ''; hudKey = '';
+    refreshHeroCards();
+  }
+  if (OFFLINE_BUILD) { modesKey = ''; renderModes(); }
+}
+document.querySelectorAll('.gbtn').forEach(b => b.onclick = () => setGame(b.dataset.g));
+
 function onMsg(m) {
   if (m.t === 's') {
+    if (m.gm && net && net.online && !net.room && m.gm !== (joined ? viewMode : GAME)) return;   // starý stav druhej hry
     lastState = m; roster = m.r;
+    viewMode = m.g && m.g.mode === 'bomb' ? 'bomb' : 'brawl';
+    bombState = m.b || null;
     showOnline(m);
     for (const e of m.ev) handleEvent(e);
     applyState(m);
@@ -967,7 +1082,8 @@ function onMsg(m) {
     setTimeout(computeFit, 50); setTimeout(computeFit, 600);
     document.getElementById('join').style.display = 'none';
     document.getElementById('top').style.display = 'block';
-    if (!IS_TOUCH) document.getElementById('help').style.display = 'block';
+    if (!IS_TOUCH) document.getElementById(viewMode === 'bomb' ? 'helpB' : 'help').style.display = 'block';
+    setTimeout(() => { document.getElementById('helpB').style.display = 'none'; }, 25000);
     setTimeout(() => { document.getElementById('help').style.display = 'none'; }, 25000);
   } else if (m.t === 'err') {
     setStatus(m.msg, true);
@@ -1046,10 +1162,11 @@ function renderHud() {
     el.querySelector('.pnn').textContent = r.name;
     const hp = ds ? (ds.dead ? 0 : ds.hp) : 100;
     const bar = el.querySelector('.bar i'); bar.style.width = hp + '%'; bar.style.background = hpColor(hp);
-    el.querySelector('.stars').innerHTML = `K.O. <b>${r.kos}</b> · pády ${r.deaths}`;
-    el.querySelector('.hk').textContent = r.kos + ' K.O.';
+    el.querySelector('.stars').innerHTML = viewMode === 'bomb' ? `Výhry <b>${r.kos}</b>` : `K.O. <b>${r.kos}</b> · pády ${r.deaths}`;
+    el.querySelector('.hk').textContent = viewMode === 'bomb' ? r.kos + ' 🏆' : r.kos + ' K.O.';
     el.querySelector('.sp').classList.toggle('on', !!(ds && ds.sup));
-    const wp = ds ? (ds.weapon ? EMO[ds.weapon] + ' ' + ds.ammo : '') + ((ds.pw & 1) ? '⚡' : '') + ((ds.pw & 2) ? '🛡️' : '') + ((ds.pw & 4) ? '💪' : '') : '';
+    let wp = ds ? (ds.weapon ? EMO[ds.weapon] + ' ' + ds.ammo : '') + ((ds.pw & 1) ? '⚡' : '') + ((ds.pw & 2) ? '🛡️' : '') + ((ds.pw & 4) ? '💪' : '') : '';
+    if (viewMode === 'bomb' && bombState && bombState.st) { const b = bombState.st.find(q => q[0] === r.id); if (b) wp = `💣${b[1]} 🔥${b[2]}${b[3] ? ' ⚡' + b[3] : ''}`; }
     const wpe = el.querySelector('.wp'); if (wpe.textContent !== wp) wpe.textContent = wp;
   }
 }
@@ -1106,7 +1223,8 @@ function handleEvent(e) {
     const vn = `<b style="color:${heroCol(e.id)}">${esc(nameOf(e.id))}</b>`;
     if (e.by) feed(`<b style="color:${heroCol(e.by)}">${esc(nameOf(e.by))}</b> ${e.ring ? 'zhodil z arény' : 'rozbil na kocky'} ${vn}`);
     else feed(`${vn} ${e.ring ? 'spadol z arény' : 'sa rozpadol'}`);
-    if (e.id === myId) banner('K.O.!', e.ring ? 'Spadol si z arény – o chvíľu sa vrátiš' : 'Rozpadol si sa na kocky – o chvíľu sa vrátiš', 2200);
+    if (e.id === myId && viewMode === 'bomb') banner('VYPADOL SI!', lastState && lastState.g && lastState.g.ph === 'lobby' ? 'O chvíľu sa vrátiš' : 'Počkaj na ďalšie kolo', 2200);
+    else if (e.id === myId) banner('K.O.!', e.ring ? 'Spadol si z arény – o chvíľu sa vrátiš' : 'Rozpadol si sa na kocky – o chvíľu sa vrátiš', 2200);
     else if (e.by === myId) banner('K.O.!', 'Vyradil si ' + esc(nameOf(e.id)), 1300);
     if (e.id === myId || e.by === myId) shake = 0.6;
   } else if (e.e === 'win') {
@@ -1131,6 +1249,15 @@ function handleEvent(e) {
     const me = disp.get(myId); if (me && Math.hypot(me.x - e.x, me.z - e.z) < 8) shake = Math.max(shake, 0.6);
   } else if (e.e === 'wbreak') {
     if (e.id === myId) feed(`${EMO[e.w]} ${IDEF[e.w].name} sa minul${e.w === 'sword' ? '' : 'o'} – bojuješ znova päsťami`);
+  } else if (e.e === 'bplace') {
+    if (e.id === myId) sfx('jump');
+  } else if (e.e === 'bpick') {
+    const nm = { bomb: '💣 BOMBA NAVYŠE!', fire: '🔥 VÄČŠÍ VÝBUCH!', speed: '⚡ RÝCHLOSŤ!' }[e.it] || '';
+    word(e.x, 2.2, e.z, nm, '#FF7A00'); sfx('pick');
+  } else if (e.e === 'bwin') {
+    banner('🏆 ' + esc(e.name), e.id === myId ? 'Vyhral si kolo!' : 'vyhral kolo', 2200); sfx('win');
+  } else if (e.e === 'bdraw') {
+    banner('REMÍZA', 'Kolo nikto nevyhral', 2000);
   } else if (e.e === 'aborted') {
     banner('HRA PRERUŠENÁ', 'Zostal len jeden hráč – čakáme na ďalších', 2500);
   } else if (e.e === 'owner') {
@@ -1256,7 +1383,9 @@ function frame(ts) {
   { const L0 = [0.45, 0.8, 0.4], l0 = Math.hypot(...L0); gl.uniform3fv(U.uLight, L0.map(v => v / l0)); gl.uniform3fv(U.uFog, SKY); }
   drawPreviews(now);
 
-  SKY = WORLDS[mapIdx].sky;
+  if (!joined && !lastState) viewMode = GAME;
+  document.body.classList.toggle('view-bomb', viewMode === 'bomb');
+  SKY = viewMode === 'bomb' ? [0.09, 0.09, 0.09] : WORLDS[mapIdx].sky;
   document.body.style.background = 'rgb(' + SKY.map(v => Math.round(v * 255)).join(',') + ')';
 
   // kamera
@@ -1267,7 +1396,8 @@ function frame(ts) {
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, cnt = 0;
   for (const ds of disp.values()) if (!ds.dead) { x0 = Math.min(x0, ds.x); x1 = Math.max(x1, ds.x); z0 = Math.min(z0, ds.z); z1 = Math.max(z1, ds.z); cnt++; }
   let tcx = mcx, tcz = mcz, thx = mhx, thz = mhz;
-  if (cnt && joined) {
+  if (viewMode === 'bomb') { tcx = 0; tcz = 0; thx = KHB.COLS + 0.6; thz = KHB.ROWS + 0.6; }   // mriežka je celá vidno
+  else if (cnt && joined) {
     thx = Math.min(mhx, Math.max(13, (x1 - x0) / 2 + 7)); thz = Math.min(mhz, Math.max(11.5, (z1 - z0) / 2 + 7));
     tcx = Math.max(mcx - mhx + thx, Math.min(mcx + mhx - thx, (x0 + x1) / 2));
     tcz = Math.max(mcz - mhz + thz, Math.min(mcz + mhz - thz, (z0 + z1) / 2));
@@ -1277,7 +1407,7 @@ function frame(ts) {
   camH[0] += (thx - camH[0]) * ck; camH[1] += (thz - camH[1]) * ck;
   const dist = solveD(camH[0], camH[1]);
   let eye = [camT[0], 24.5 * dist, camT[2] + 19.5 * dist];
-  if (!joined) { const a = now * 0.12; eye = [Math.sin(a) * 38, 25, Math.cos(a) * 38]; }
+  if (!joined) { const a = now * 0.12, rr = viewMode === 'bomb' ? 34 : 38; eye = [Math.sin(a) * rr, viewMode === 'bomb' ? 30 : 25, Math.cos(a) * rr]; }
   shake = Math.max(0, shake - dt * 1.8);
   const sx = (Math.random() - .5) * shake, sy = (Math.random() - .5) * shake;
   const tgt = joined ? [camT[0] + sx, sy, camT[2] + sx] : [0, 0, 0];
@@ -1293,8 +1423,11 @@ function frame(ts) {
   gl.uniform3fv(U.uLight, L.map(v => v / ll));
   gl.uniform3fv(U.uEye, eye); gl.uniform3fv(U.uFog, SKY); gl.uniform1f(U.uFogD, Math.max(1, joined ? dist : 1.3));
 
-  draw(WORLDS[mapIdx].main, M4.id());
-  draw(WORLDS[mapIdx].sea, M4.id(), WHITE, WORLDS[mapIdx].glow);
+  if (viewMode === 'bomb') drawBombs(now, dt);
+  else {
+    draw(WORLDS[mapIdx].main, M4.id());
+    draw(WORLDS[mapIdx].sea, M4.id(), WHITE, WORLDS[mapIdx].glow);
+  }
 
   // postavičky
   const figsToDraw = [];
@@ -1308,7 +1441,7 @@ function frame(ts) {
       if ((ds.pw & 1) && ds.speed > 2 && Math.random() < 0.6)   // rýchlosť – iskry za bežcom
         sparks.push({ x: ds.x + (Math.random() - .5) * 0.6, y: ds.y + 0.3 + Math.random() * 1.2, z: ds.z + (Math.random() - .5) * 0.6, vx: 0, vy: 1, vz: 0, life: 0.3, c: '#F2CD37' });
     }
-  } else {
+  } else if (viewMode !== 'bomb') {
     // žiadni hráči – ukáž všetkých hrdinov v strede arény
     HEROES.forEach((_, i) => {
       const a = i / HEROES.length * Math.PI * 2 + 0.785;
@@ -1386,6 +1519,7 @@ function frame(ts) {
     ds.tagHp.style.width = ds.hp + '%'; ds.tagHp.style.background = hpColor(ds.hp);
   }
 
+  placeBombLabels();
   for (const it of itemsD.values()) {
     const p = it.landed ? project(it.x, it.y + 1.9, it.z) : null;
     if (!p) { it.el.style.display = 'none'; continue; }
@@ -1393,6 +1527,46 @@ function frame(ts) {
   }
 
   requestAnimationFrame(frame);
+}
+
+// ---- Kockové bomby: kocky, bomby, plamene, vylepšenia ----
+let previewGrid = null;
+const bpuLabels = new Map();
+function drawBombs(now, dt) {
+  draw(BWORLD, M4.id());
+  const C = KHB.COLS, bs = bombState;
+  let grid = bs ? bs.grid : null;
+  if (!grid) { if (!previewGrid) previewGrid = new KHB.BombGame().grid.join(''); grid = previewGrid; }
+  for (let i = 0; i < grid.length; i++) if (grid[i] === 'b') draw(BSOFT, M4.T(KHB.tx(i % C), 0, KHB.tz((i / C) | 0)));
+  const seen = new Set();
+  if (bs) {
+    for (const [id, c, r, t] of bs.bombs) {
+      const x = KHB.tx(c), z = KHB.tz(r), sp = 1 + 0.09 * Math.sin(now * (9 + (2.4 - t) * 10));
+      draw(BBOMB, M4.chain(M4.T(x, 0, z), M4.S(sp)), WHITE, t < 0.7 && Math.floor(now * 14) % 2 ? 0.5 : 0);
+      if (Math.random() < 0.5) sparks.push({ x: x + (Math.random() - .5) * 0.2, y: 1.78 * sp, z, vx: (Math.random() - .5) * 2, vy: 2, vz: (Math.random() - .5) * 2, life: 0.25, c: Math.random() < 0.5 ? '#FFB000' : '#FFF4B0' });
+    }
+    for (const [c, r, d] of bs.fl) {
+      const pul = 0.85 + 0.15 * Math.sin(now * 30 + c + r);
+      const sc = d === 0 ? M4.SN(1, pul, 1) : d === 1 ? M4.SN(1.02, 0.75 * pul, 0.7) : M4.SN(0.7, 0.75 * pul, 1.02);
+      draw(BFLAME, M4.chain(M4.T(KHB.tx(c), 0, KHB.tz(r)), sc), WHITE, 0.55);
+    }
+    for (const [id, c, r, t] of bs.pu) {
+      const type = KHB.PU[t], x = KHB.tx(c), z = KHB.tz(r);
+      seen.add(id);
+      draw(BPU[type], M4.chain(M4.T(x, 0.25 + Math.sin(now * 3 + id) * 0.12, z), M4.RY(now * 1.8 + id)), WHITE, 0.2 + 0.1 * Math.sin(now * 5));
+      let el = bpuLabels.get(id);
+      if (!el) { el = document.createElement('div'); el.className = 'ilab'; el.textContent = { bomb: '💣', fire: '🔥', speed: '⚡' }[type]; document.getElementById('labels').appendChild(el); bpuLabels.set(id, el); }
+      el._x = x; el._z = z;
+    }
+  }
+  for (const [id, el] of bpuLabels) if (!seen.has(id)) { el.remove(); bpuLabels.delete(id); }
+}
+function placeBombLabels() {
+  for (const el of bpuLabels.values()) {
+    const p = project(el._x, 1.9, el._z);
+    if (!p) { el.style.display = 'none'; continue; }
+    el.style.display = 'block'; el.style.left = p[0] + 'px'; el.style.top = p[1] + 'px';
+  }
 }
 
 // malé náhľady hrdinov (vykreslené do 2D plátna z hlavného WebGL plátna)
@@ -1469,7 +1643,11 @@ document.getElementById('go').onclick = () => {
     const name = cleanName(nameIn.value) || HEROES[selHero].name;
     try { localStorage.setItem('kh_name', name); } catch (e) {}
     if (mode === 'host' && ROOM) startRoomHost(name, selHero);
-    else if (mode === 'join' && ROOM && modeHost) startRoomClient(modeHost, name, selHero);
+    else if (mode === 'join' && ROOM && modeHost) {
+      const hh = roomHosts().find(q => q.peer === modeHost);
+      if (hh && hh.presence.kh.gm) { GAME = hh.presence.kh.gm === 'bomb' ? 'bomb' : 'brawl'; viewMode = GAME; }
+      startRoomClient(modeHost, name, selHero);
+    }
     else { startLocal(); net.send({ t: 'join', name, hero: selHero }); }
     goFullscreen();
     return;
@@ -1557,7 +1735,7 @@ function renderModes() {
   let html = '<div class="mh">Ako chceš hrať?</div>';
   for (const h of hosts) {
     const k = h.presence.kh, n = Math.min(4, k.cnt | 0 || 1);
-    html += opt('join:' + h.peer, '⚔️ Pripojiť sa k hre: ' + esc(cleanName(k.name) || 'Hráč'), n + ' / 4 hráčov' + (n >= 4 ? ' · plná' : k.ph === 'lobby' ? ' · čaká na hráčov' : ' · hrá sa teraz'), mode === 'join' && modeHost === h.peer, n >= 4);
+    html += opt('join:' + h.peer, (k.gm === 'bomb' ? '💣' : '🥊') + ' Pripojiť sa k hre: ' + esc(cleanName(k.name) || 'Hráč'), n + ' / 4 hráčov' + (n >= 4 ? ' · plná' : k.ph === 'lobby' ? ' · čaká na hráčov' : ' · hrá sa teraz'), mode === 'join' && modeHost === h.peer, n >= 4);
   }
   if (ROOM) html += opt('host', '🎮 Vytvoriť online hru', 'kamaráti s týmto linkom sa pripoja', mode === 'host');
   html += opt('train', '🤖 Tréning proti robotom', 'hráš sám', mode === 'train');
@@ -1602,7 +1780,7 @@ async function initRoom() {
 }
 
 function startRoomHost(name, hero) {
-  const game = new KH.Game({ lobby: true }), byPeer = new Map(), lastQ = new Map(), rej = {};   // online: čakáreň, bez robotov
+  const game = GAME === 'bomb' ? new KHB.BombGame({ lobby: true }) : new KH.Game({ lobby: true }), byPeer = new Map(), lastQ = new Map(), rej = {};   // online: čakáreň, bez robotov
   let bot = null, evId = 0, sq = 0;
   const me = game.addPlayer(name, hero, false);
   const humans = () => [...game.players.values()].filter(p => !p.bot).length;
@@ -1654,8 +1832,8 @@ function startRoomHost(name, hero) {
       while (ring.length > 14) ring.shift();
       onMsg(snap);
       const pm = {}; for (const [peer, id] of byPeer) pm[peer] = id;
-      const out = { sq: ++sq, p: snap.p, r: snap.r, g: snap.g, pz: snap.pz, it: snap.it, pr: snap.pr, ev: ring.slice(), pm, rej: Object.assign({}, rej) };
-      const kh = { host: 1, name, cnt: humans(), ph: game.phase, s: out };
+      const out = { sq: ++sq, p: snap.p, r: snap.r, g: snap.g, pz: snap.pz, it: snap.it, pr: snap.pr, b: snap.b, ev: ring.slice(), pm, rej: Object.assign({}, rej) };
+      const kh = { host: 1, name, cnt: humans(), ph: game.phase, gm: GAME, s: out };
       while (bytes(JSON.stringify({ kh })) > 3800 && out.ev.length) out.ev.shift();
       if (bytes(JSON.stringify({ kh })) > 3800 && out.g) out.g.res = null;
       ROOM.presence({ kh }).catch(() => {});
@@ -1715,7 +1893,7 @@ function startRoomClient(hostPeer, name, hero) {
     }
     const ev = evs.filter(e => (e.i | 0) > lastEv);
     if (ev.length) lastEv = ev[ev.length - 1].i;
-    onMsg({ t: 's', p: st.p || [], r: st.r || [], g: st.g, pz: st.pz, it: st.it || [], pr: st.pr || [], ev });
+    onMsg({ t: 's', p: st.p || [], r: st.r || [], g: st.g, pz: st.pz, it: st.it || [], pr: st.pr || [], b: st.b, ev });
   }, 1000 / 30);
 }
 
@@ -1746,14 +1924,16 @@ let phaseKey = '';
 const phaseEl = document.getElementById('phase'), topInfo = document.getElementById('topInfo');
 function fmtTime(t) { t = Math.ceil(t); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
 function standingsTable(st, winners) {
-  return `<table><thead><tr><th>#</th><th>Hráč</th><th class="n">K.O.</th><th class="n">Pády</th></tr></thead><tbody>` +
+  const bm = viewMode === 'bomb';
+  return `<table><thead><tr><th>#</th><th>Hráč</th><th class="n">${bm ? 'Výhry' : 'K.O.'}</th><th class="n">${bm ? 'Vypadol' : 'Pády'}</th></tr></thead><tbody>` +
     st.map((q, i) => `<tr class="${winners && winners.includes(q.id) ? 'first' : ''}"><td>${i + 1}.</td>
       <td><span class="sw" style="background:${HEROES[q.hero].col}"></span>${esc(q.name)}${q.id === myId ? ' (ty)' : ''}${q.bot ? ' 🤖' : ''}</td>
       <td class="n">${q.kos}</td><td class="n">${q.deaths}</td></tr>`).join('') + `</tbody></table>`;
 }
 function showPhase(g) {
   mapIdx = g.map;
-  const mapName = MAPS[g.map].name;
+  const bm = g.mode === 'bomb';
+  const mapName = bm ? 'Kockové bomby' : MAPS[g.map].name;
   if (g.ph === 'fight') topInfo.innerHTML = `<span class="kolo">Kolo </span><b>${g.r}/${g.n}</b><span class="mapn"> · ${mapName}</span> <span class="tm${g.t <= 5 ? ' low' : ''}">${fmtTime(g.t)}</span>`;
   else if (g.ph === 'intro') topInfo.innerHTML = `<span class="kolo">Kolo </span><b>${g.r}/${g.n}</b><span class="mapn"> · ${mapName}</span><span class="kolo"> · pripravte sa</span>`;
   else if (g.ph === 'break') topInfo.innerHTML = `Koniec kola ${g.r}/${g.n}`;
@@ -1766,13 +1946,13 @@ function showPhase(g) {
     const c = Math.ceil(g.t - 0.5);
     key += g.r + ':' + c;
     html = `<div class="rk">KOLO ${g.r} / ${g.n}</div><div class="mn">${mapName}</div>` +
-      (g.map === 1 ? '<div class="rk" style="font-size:18px">Pozor, ľad sa šmýka!</div>' : g.map === 2 ? '<div class="rk" style="font-size:18px">Pozor na lávovú dieru v strede!</div>' : '') +
+      (bm ? '<div class="rk" style="font-size:18px">Polož bombu, rozbíjaj oranžové kocky a zostaň posledný!</div>' : g.map === 1 ? '<div class="rk" style="font-size:18px">Pozor, ľad sa šmýka!</div>' : g.map === 2 ? '<div class="rk" style="font-size:18px">Pozor na lávovú dieru v strede!</div>' : '') +
       `<div class="count">${c > 0 ? c : 'BOJ!'}</div>`;
     if (key !== phaseKey && c > 0) sfx('block');
   } else if (g.ph === 'break') {
     key += g.r;
     const st = [...roster].sort((a, b) => b.kos - a.kos || a.deaths - b.deaths);
-    html = `<div class="res"><h2>KONIEC KOLA ${g.r}</h2><div class="win">Ďalšia mapa: ${MAPS[(g.r) % MAPS.length].name}</div>${standingsTable(st, [st[0] && st[0].id])}</div>`;
+    html = `<div class="res"><h2>KONIEC KOLA ${g.r}</h2><div class="win">${bm ? 'Ďalšie kolo: nová mriežka kociek' : 'Ďalšia mapa: ' + MAPS[(g.r) % MAPS.length].name}</div>${standingsTable(st, [st[0] && st[0].id])}</div>`;
   } else if (g.ph === 'lobby' && g.lb) {
     const humans = roster.filter(r => !r.bot);
     const owner = roster.find(r => r.id === g.own), isOwner = g.own === myId;
@@ -1803,7 +1983,7 @@ function showPhase(g) {
 let paused = null, pauseKey = '';
 const pauseEl = document.getElementById('pause'), pauseBox = document.getElementById('pauseBox');
 function togglePause() { if (joined && net) net.send({ t: 'pause' }); }
-document.getElementById('helpX').onclick = () => { document.getElementById('help').style.display = 'none'; };
+document.querySelectorAll('.helpX').forEach(b => b.onclick = () => { b.parentElement.style.display = 'none'; });
 document.getElementById('pauseBtn').onclick = (e) => { e.currentTarget.blur(); togglePause(); };
 function showPause(pz) {
   paused = pz;
@@ -1852,7 +2032,7 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'Space') { e.preventDefault(); act('jump'); }
   else if (e.code === 'KeyJ') atkKey('punch');
   else if (e.code === 'KeyK') atkKey('kick');
-  else if (e.code === 'KeyH') { const h = document.getElementById('help'); h.style.display = h.style.display === 'none' ? 'block' : 'none'; }
+  else if (e.code === 'KeyH') { const h = document.getElementById(viewMode === 'bomb' ? 'helpB' : 'help'); h.style.display = h.style.display === 'block' ? 'none' : 'block'; }
 });
 window.addEventListener('keyup', (e) => { if (MAP[e.code]) { held.delete(e.code); sendBits(); } });
 window.addEventListener('blur', () => { held.clear(); sendBits(); });
@@ -1911,7 +2091,7 @@ setInterval(() => { if (joined && net && net.online) net.send({ t: 'in', k: bits
   // tlačidlo SUPER zosivie, kým sa nabíja
   setInterval(() => {
     const me = disp.get(myId); document.querySelector('.tb.sup').classList.toggle('off', !!me && !me.sup);
-    const pb = document.querySelector('.tb.pch'), lab = me && me.weapon ? EMO[me.weapon] + ' ' + me.ammo : 'ÚDER';
+    const pb = document.querySelector('.tb.pch'), lab = viewMode === 'bomb' ? '💣 BOMBA' : me && me.weapon ? EMO[me.weapon] + ' ' + me.ammo : 'ÚDER';
     if (pb.textContent !== lab) pb.textContent = lab;
   }, 150);
   document.addEventListener('gesturestart', (e) => e.preventDefault());
@@ -1928,6 +2108,7 @@ if (gl) {
   initGfx();
   buildHeroCards();
   requestAnimationFrame(frame);
+  setGame(GAME);
   if (OFFLINE_BUILD) { setStatus('Vyber si hrdinu a spôsob hry.'); initRoom(); updateGo(); }
   else if (location.protocol === 'file:') startLocal();
   else connectServer('');
