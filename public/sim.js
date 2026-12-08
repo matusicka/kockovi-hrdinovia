@@ -19,41 +19,63 @@
   const MAPS = [
     {
       name: 'Kocková aréna', slip: 1,
-      floor: [{ x: 0, z: 0, w: 24, d: 24 }],
+      floor: [{ x: 0, z: 0, w: 36, d: 36 }],
       obst: [
-        { x: -9.5, z: -9.5, w: 2, d: 2, h: 3.6 }, { x: 9.5, z: -9.5, w: 2, d: 2, h: 3.6 },
-        { x: -9.5, z: 9.5, w: 2, d: 2, h: 3.6 }, { x: 9.5, z: 9.5, w: 2, d: 2, h: 3.6 },
-        { x: 0, z: -7, w: 4, d: 2, h: 1.2 }, { x: 0, z: 7, w: 4, d: 2, h: 1.2 },
-        { x: -7, z: 0, w: 2, d: 4, h: 1.2 }, { x: 7, z: 0, w: 2, d: 4, h: 1.2 },
+        { x: -15.5, z: -15.5, w: 2, d: 2, h: 3.6 }, { x: 15.5, z: -15.5, w: 2, d: 2, h: 3.6 },
+        { x: -15.5, z: 15.5, w: 2, d: 2, h: 3.6 }, { x: 15.5, z: 15.5, w: 2, d: 2, h: 3.6 },
+        { x: 0, z: -11, w: 6, d: 2, h: 1.2 }, { x: 0, z: 11, w: 6, d: 2, h: 1.2 },
+        { x: -11, z: 0, w: 2, d: 6, h: 1.2 }, { x: 11, z: 0, w: 2, d: 6, h: 1.2 },
+        { x: -7, z: -7, w: 2, d: 2, h: 2.4 }, { x: 7, z: -7, w: 2, d: 2, h: 2.4 },
+        { x: -7, z: 7, w: 2, d: 2, h: 2.4 }, { x: 7, z: 7, w: 2, d: 2, h: 2.4 },
       ],
-      spawns: [[-4.5, -4], [4.5, -4], [-4.5, 4], [4.5, 4]],
+      spawns: [[-10, -10], [10, -10], [-10, 10], [10, 10]],
     },
     {
       name: 'Ľadový ostrov', slip: 0.3,
-      floor: [{ x: 0, z: 0, w: 24, d: 14 }, { x: 0, z: 0, w: 14, d: 24 }],
+      floor: [{ x: 0, z: 0, w: 36, d: 20 }, { x: 0, z: 0, w: 20, d: 36 }],
       obst: [
-        { x: -4, z: -4, w: 2, d: 2, h: 1.2 }, { x: 4, z: 4, w: 2, d: 2, h: 1.2 },
-        { x: 4, z: -4, w: 2, d: 2, h: 2.4 }, { x: -4, z: 4, w: 2, d: 2, h: 2.4 },
+        { x: -6, z: -6, w: 2, d: 2, h: 1.2 }, { x: 6, z: 6, w: 2, d: 2, h: 1.2 },
+        { x: 6, z: -6, w: 2, d: 2, h: 2.4 }, { x: -6, z: 6, w: 2, d: 2, h: 2.4 },
         { x: 0, z: 0, w: 2, d: 2, h: 1.2 },
-        { x: -10, z: 0, w: 1, d: 4, h: 1.2 }, { x: 10, z: 0, w: 1, d: 4, h: 1.2 },
+        { x: -15.5, z: 0, w: 1, d: 5, h: 1.2 }, { x: 15.5, z: 0, w: 1, d: 5, h: 1.2 },
+        { x: 0, z: -15.5, w: 5, d: 1, h: 1.2 }, { x: 0, z: 15.5, w: 5, d: 1, h: 1.2 },
       ],
-      spawns: [[-6.5, 0], [6.5, 0], [0, -6.5], [0, 6.5]],
+      spawns: [[-11, 0], [11, 0], [0, -11], [0, 11]],
     },
     {
       name: 'Lávový hrad', slip: 1,
       floor: [
-        { x: 0, z: -7.5, w: 24, d: 9 }, { x: 0, z: 7.5, w: 24, d: 9 },
-        { x: -7.5, z: 0, w: 9, d: 6 }, { x: 7.5, z: 0, w: 9, d: 6 },
+        { x: 0, z: -11.5, w: 36, d: 13 }, { x: 0, z: 11.5, w: 36, d: 13 },
+        { x: -11.5, z: 0, w: 13, d: 10 }, { x: 11.5, z: 0, w: 13, d: 10 },
       ],
       obst: [
-        { x: -10.5, z: -10.5, w: 3, d: 3, h: 3.6 }, { x: 10.5, z: -10.5, w: 3, d: 3, h: 3.6 },
-        { x: -10.5, z: 10.5, w: 3, d: 3, h: 3.6 }, { x: 10.5, z: 10.5, w: 3, d: 3, h: 3.6 },
-        { x: 0, z: -9.5, w: 6, d: 1, h: 1.2 }, { x: 0, z: 9.5, w: 6, d: 1, h: 1.2 },
-        { x: -4, z: -7, w: 2, d: 2, h: 2.4 }, { x: 4, z: 7, w: 2, d: 2, h: 2.4 },
+        { x: -16, z: -16, w: 3, d: 3, h: 3.6 }, { x: 16, z: -16, w: 3, d: 3, h: 3.6 },
+        { x: -16, z: 16, w: 3, d: 3, h: 3.6 }, { x: 16, z: 16, w: 3, d: 3, h: 3.6 },
+        { x: 0, z: -15, w: 8, d: 1, h: 1.2 }, { x: 0, z: 15, w: 8, d: 1, h: 1.2 },
+        { x: -15, z: 0, w: 1, d: 5, h: 1.2 }, { x: 15, z: 0, w: 1, d: 5, h: 1.2 },
+        { x: -6, z: -10, w: 2, d: 2, h: 2.4 }, { x: 6, z: 10, w: 2, d: 2, h: 2.4 },
       ],
-      spawns: [[-7, -6.5], [7, -6.5], [-7, 6.5], [7, 6.5]],
+      spawns: [[-10, -10], [10, -10], [-10, 10], [10, 10]],
     },
   ];
+
+  // ZBRANE A SUPERSCHOPNOSTI – padajú z neba na padáku, zoberieš ich, keď cez ne prejdeš
+  const ITEM_TYPES = ['hammer', 'sword', 'blaster', 'rocket', 'speed', 'shield', 'power', 'heal'];
+  const ITEMS = {
+    hammer:  { kind: 'melee', name: 'Kladivo', uses: 8, w: 13 },
+    sword:   { kind: 'melee', name: 'Svetelný meč', uses: 12, w: 12 },
+    blaster: { kind: 'gun', name: 'Kockomet', uses: 12, w: 14 },
+    rocket:  { kind: 'gun', name: 'Raketomet', uses: 3, w: 7 },
+    speed:   { kind: 'power', name: 'Rýchlosť', time: 8, w: 11 },
+    shield:  { kind: 'power', name: 'Štít', time: 6, w: 10 },
+    power:   { kind: 'power', name: 'Supersila', time: 8, w: 11 },
+    heal:    { kind: 'power', name: 'Lekárnička', w: 10 },
+  };
+  const PROJ = {
+    blaster: { speed: 24, dmg: 8, kb: 5, up: 1, stun: 0.3, life: 0.9 },
+    rocket:  { speed: 15, dmg: 20, kb: 13, up: 7, stun: 0.7, life: 1.5, boom: 3 },
+  };
+  const MAX_ITEMS = 5;
 
   // Útoky: dur = trvanie, hit = kedy zasiahne, hitEnd = koniec okna zásahu, arc = uhol zásahu
   const ATK = {
@@ -65,6 +87,10 @@
     spin:      { dur: 0.55, hit: 0.2, hitEnd: 0.42, dmg: 12, range: 2.1, arc: 360, kb: 8, up: 2, stun: 0.5 },
     airkick:   { dur: 0.6,  hit: 0.06, hitEnd: 0.6, dmg: 11, range: 1.6, arc: 140, kb: 9, up: 2, stun: 0.45 },
     super:     { dur: 0.7,  hit: 0.28, dmg: 18, range: 1.9, arc: 120, kb: 6,  up: 14, stun: 0.8 },
+    hammer:    { dur: 0.55, hit: 0.25, dmg: 17, range: 2.5, arc: 130, kb: 12, up: 5,  stun: 0.6 },
+    sword:     { dur: 0.32, hit: 0.1,  dmg: 11, range: 2.6, arc: 150, kb: 6,  up: 1,  stun: 0.35 },
+    shoot:     { dur: 0.28, hit: 0.06, proj: 'blaster' },
+    launch:    { dur: 0.6,  hit: 0.15, proj: 'rocket' },
   };
   const SUPER_CD = 4;
 
@@ -78,6 +104,11 @@
       if (Math.abs(x - o.x) <= o.w / 2 && Math.abs(z - o.z) <= o.d / 2 && y >= o.h - 0.3) g = Math.max(g, o.h);
     }
     return g;
+  }
+  function mapBounds(map) {
+    let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+    for (const f of map.floor) { x0 = Math.min(x0, f.x - f.w / 2); x1 = Math.max(x1, f.x + f.w / 2); z0 = Math.min(z0, f.z - f.d / 2); z1 = Math.max(z1, f.z + f.d / 2); }
+    return { x0, x1, z0, z1 };
   }
   function approach(v, t, a) { return v < t ? Math.min(t, v + a) : Math.max(t, v - a); }
   function r2(v) { return Math.round(v * 100) / 100; }
@@ -93,6 +124,7 @@
     this.phase = 'idle';    // idle | lobby | intro | fight | break | end
     this.phaseT = 0; this.round = 0; this.results = null;
     this.pause = null;      // { by, name, c } – c = odpočet do pokračovania (0 = stojí)
+    this.items = []; this.proj = []; this.nextObj = 1; this.itemT = 3;
   }
   const G = Game.prototype;
 
@@ -153,6 +185,7 @@
     this.phase = 'lobby'; this.phaseT = 0; this.round = 0; this.pause = null;
     this.mapIdx = 0; this.map = MAPS[0];
     for (const p of this.players.values()) this.respawn(p);
+    this.items = []; this.proj = []; this.itemT = 3;
     this.ev({ e: 'lobby' });
   };
   G.startGame = function (id) {
@@ -167,6 +200,7 @@
     p.hp = 100; p.dead = false; p.action = null; p.actionT = 0; p.stun = 0; p.inv = 1.5;
     p.onGround = true; p.blocking = false; p.buffer = null;
     p.facing = Math.atan2(-p.x, -p.z);
+    p.weapon = null; p.ammo = 0; p.pw = { speed: 0, shield: 0, power: 0 };
   };
 
   // ---- Kolá a mapy ----
@@ -178,6 +212,7 @@
   G.startRound = function () {
     this.mapIdx = (this.round - 1) % MAPS.length; this.map = MAPS[this.mapIdx];
     for (const p of this.players.values()) { this.respawn(p); p.keys = p.bot ? 0 : p.keys; p.superCd = 0; }
+    this.items = []; this.proj = []; this.itemT = 2;
     this.phase = 'intro'; this.phaseT = INTRO_TIME;
     this.ev({ e: 'round', r: this.round, map: this.mapIdx });
   };
@@ -233,6 +268,10 @@
     if (kind === 'super') {
       if (p.superCd > 0) kind = 'punch'; else { a = 'super'; p.superCd = SUPER_CD; }
     }
+    if (!a && kind === 'punch' && p.weapon) {   // so zbraňou ruka použije zbraň
+      a = { hammer: 'hammer', sword: 'sword', blaster: 'shoot', rocket: 'launch' }[p.weapon];
+      p.ammo--;
+    }
     if (!a && kind === 'punch') {
       if (combo && p.lastAtk === 'punch1') a = 'punch2';
       else if (combo && p.lastAtk === 'punch2') a = 'punch3';
@@ -254,6 +293,7 @@
 
   G.endAction = function (p) {
     p.lastAtk = p.action; p.lastAtkEnd = this.time; p.action = null;
+    if (p.weapon && p.ammo <= 0) { this.ev({ e: 'wbreak', id: p.id, w: p.weapon }); p.weapon = null; }
     if (p.buffer) { const b = p.buffer; p.buffer = null; this.startAttack(p, b); }
   };
 
@@ -267,19 +307,113 @@
       if (d.arc < 360 && dist > 0.3 && (dx * fx + dz * fz) / dist < cosA) continue;
       p.hitSet.add(q.id);
       const nx = dist > 0.01 ? dx / dist : fx, nz = dist > 0.01 ? dz / dist : fz;
-      let dmg = d.dmg, kb = d.kb, up = d.up;
-      const qfx = Math.sin(q.facing), qfz = Math.cos(q.facing);
-      const blocked = q.blocking && -(nx * qfx + nz * qfz) > 0.1;
-      if (blocked) { dmg = Math.max(1, Math.round(dmg * 0.2)); kb *= 0.35; up = 0; }
-      else { q.stun = d.stun; q.action = null; q.buffer = null; q.blocking = false; }
-      q.hp = Math.max(0, q.hp - dmg);
-      const mul = blocked ? 1 : 1 + (100 - q.hp) / 90;   // menej životov = ďalej letíš
-      q.vx = nx * kb * mul; q.vz = nz * kb * mul;
-      if (up) { q.vy = up * (0.8 + 0.2 * mul); q.onGround = false; }
-      q.lastHit = p.id; q.lastHitT = this.time;
-      this.ev({ e: 'hit', a: p.id, t: q.id, x: r2(q.x), y: r2(q.y + 1.4), z: r2(q.z), dmg: dmg, b: blocked ? 1 : 0, k: p.action });
-      if (q.hp <= 0) this.ko(q, p, false);
+      this.applyHit(p, q, d, nx, nz, p.action);
     }
+  };
+
+  // spoločný zásah: päsť, kop, zbraň, strela aj výbuch
+  G.applyHit = function (p, q, d, nx, nz, kind) {
+    if (q.dead) return;
+    let dmg = d.dmg, kb = d.kb, up = d.up;
+    if (p && p.pw && p.pw.power > 0) { dmg = Math.round(dmg * 1.6); kb *= 1.4; }   // supersila
+    if (q.pw && q.pw.shield > 0) {   // štít – nič sa nestane
+      q.vx += nx * 2; q.vz += nz * 2;
+      this.ev({ e: 'hit', a: p ? p.id : 0, t: q.id, x: r2(q.x), y: r2(q.y + 1.4), z: r2(q.z), dmg: 0, b: 2, k: kind });
+      return;
+    }
+    const qfx = Math.sin(q.facing), qfz = Math.cos(q.facing);
+    const blocked = q.blocking && -(nx * qfx + nz * qfz) > 0.1;
+    if (blocked) { dmg = Math.max(1, Math.round(dmg * 0.2)); kb *= 0.35; up = 0; }
+    else { q.stun = d.stun; q.action = null; q.buffer = null; q.blocking = false; }
+    q.hp = Math.max(0, q.hp - dmg);
+    const mul = blocked ? 1 : 1 + (100 - q.hp) / 90;   // menej životov = ďalej letíš
+    q.vx = nx * kb * mul; q.vz = nz * kb * mul;
+    if (up) { q.vy = up * (0.8 + 0.2 * mul); q.onGround = false; }
+    if (p) { q.lastHit = p.id; q.lastHitT = this.time; }
+    this.ev({ e: 'hit', a: p ? p.id : 0, t: q.id, x: r2(q.x), y: r2(q.y + 1.4), z: r2(q.z), dmg: dmg, b: blocked ? 1 : 0, k: kind });
+    if (q.hp <= 0) this.ko(q, p, false);
+  };
+
+  // ---- strely ----
+  G.fire = function (p, type) {
+    const P = PROJ[type], fx = Math.sin(p.facing), fz = Math.cos(p.facing);
+    this.proj.push({ id: this.nextObj++, o: p.id, t: type, x: p.x + fx * 0.9, y: p.y + 1.3, z: p.z + fz * 0.9, vx: fx * P.speed, vz: fz * P.speed, life: P.life, f: p.facing });
+    this.ev({ e: 'shot', id: p.id, w: type });
+  };
+  G.explode = function (x, y, z, owner, P) {
+    this.ev({ e: 'boom', x: r2(x), y: r2(y), z: r2(z) });
+    for (const q of this.players.values()) {
+      if (q.dead || q.inv > 0) continue;
+      const dx = q.x - x, dz = q.z - z, dy = (q.y + 1) - y, dist = Math.hypot(dx, dz, dy * 0.7);
+      if (dist > P.boom) continue;
+      const f = 1 - dist / P.boom * 0.5;
+      const nx = dist > 0.05 ? dx / Math.hypot(dx, dz || 0.001) : 1, nz = dist > 0.05 ? dz / Math.hypot(dx || 0.001, dz) : 0;
+      this.applyHit(owner, q, { dmg: Math.round(P.dmg * f), kb: P.kb * f, up: P.up, stun: P.stun }, nx, nz, 'boom');
+    }
+  };
+  G.updateProj = function (dt) {
+    const keep = [];
+    for (const b of this.proj) {
+      const P = PROJ[b.t];
+      b.x += b.vx * dt; b.z += b.vz * dt; b.life -= dt;
+      let dead = b.life <= 0, hitQ = null;
+      if (!onFloor(this.map, b.x, b.z) && b.life < P.life - 0.05 && b.y < 0) dead = true;
+      for (const o of this.map.obst) {
+        if (b.y < o.h && Math.abs(b.x - o.x) <= o.w / 2 + 0.1 && Math.abs(b.z - o.z) <= o.d / 2 + 0.1) { dead = true; break; }
+      }
+      if (!dead) for (const q of this.players.values()) {
+        if (q.id === b.o || q.dead || q.inv > 0) continue;
+        if (Math.hypot(q.x - b.x, q.z - b.z) < 0.8 && Math.abs(q.y + 1.1 - b.y) < 1.3) { hitQ = q; dead = true; break; }
+      }
+      if (!dead) { keep.push(b); continue; }
+      const owner = this.players.get(b.o) || null;
+      if (P.boom) this.explode(b.x, b.y, b.z, owner, P);
+      else if (hitQ) { const sp = Math.hypot(b.vx, b.vz) || 1; this.applyHit(owner, hitQ, P, b.vx / sp, b.vz / sp, 'shot'); }
+    }
+    this.proj = keep;
+  };
+
+  // ---- predmety padajúce z neba ----
+  G.spawnItem = function () {
+    let total = 0; for (const t of ITEM_TYPES) total += ITEMS[t].w;
+    let r = Math.random() * total, type = ITEM_TYPES[0];
+    for (const t of ITEM_TYPES) { r -= ITEMS[t].w; if (r <= 0) { type = t; break; } }
+    const B = mapBounds(this.map);
+    for (let tries = 0; tries < 40; tries++) {
+      const x = B.x0 + 2 + Math.random() * (B.x1 - B.x0 - 4), z = B.z0 + 2 + Math.random() * (B.z1 - B.z0 - 4);
+      if (!onFloor(this.map, x, z) || !onFloor(this.map, x + 1.5, z) || !onFloor(this.map, x - 1.5, z) || !onFloor(this.map, x, z + 1.5) || !onFloor(this.map, x, z - 1.5)) continue;
+      if (this.map.obst.some(o => Math.abs(x - o.x) < o.w / 2 + 0.9 && Math.abs(z - o.z) < o.d / 2 + 0.9)) continue;
+      if (this.items.some(it => Math.hypot(it.x - x, it.z - z) < 4)) continue;
+      this.items.push({ id: this.nextObj++, t: type, x, z, y: 20, landed: false, life: 22 });
+      this.ev({ e: 'drop', t: type });
+      return;
+    }
+  };
+  G.updateItems = function (dt) {
+    this.itemT -= dt;
+    if (this.itemT <= 0) {
+      this.itemT = 4 + Math.random() * 3;
+      if (this.items.length < MAX_ITEMS) this.spawnItem();
+    }
+    const keep = [];
+    for (const it of this.items) {
+      if (!it.landed) {
+        it.y -= 4.5 * dt;   // pomaly klesá na padáku
+        if (it.y <= 0) { it.y = 0; it.landed = true; }
+      } else { it.life -= dt; if (it.life <= 0) continue; }
+      let taken = false;
+      if (it.y < 2.2) for (const p of this.players.values()) {
+        if (p.dead || Math.hypot(p.x - it.x, p.z - it.z) > 1.2 || Math.abs(p.y - it.y) > 1.8) continue;
+        const I = ITEMS[it.t];
+        if (I.kind === 'power') {
+          if (it.t === 'heal') p.hp = Math.min(100, p.hp + 40); else p.pw[it.t] = I.time;
+        } else { p.weapon = it.t; p.ammo = I.uses; }
+        this.ev({ e: 'pick', id: p.id, it: it.t, x: r2(it.x), z: r2(it.z) });
+        taken = true; break;
+      }
+      if (!taken) keep.push(it);
+    }
+    this.items = keep;
   };
 
   G.ko = function (q, killer, ring) {
@@ -303,7 +437,21 @@
       if (d < bd) { bd = d; best = q; }
     }
     if (!best) { p.keys = 0; return; }
-    let dx = best.x - p.x, dz = best.z - p.z;
+    // blízky predmet? (zbraň, keď nemá, alebo superschopnosť)
+    let goal = best, gd = bd;
+    for (const it of this.items) {
+      if (it.y > 3) continue;
+      const kind = ITEMS[it.t].kind;
+      if (kind !== 'power' && p.weapon) continue;
+      const d = Math.hypot(it.x - p.x, it.z - p.z);
+      if (d < 8 && d < bd * 0.9 && d < gd) { goal = it; gd = d; }
+    }
+    const gun = p.weapon === 'blaster' || p.weapon === 'rocket';
+    if (gun && goal === best && bd < 12 && bd > 2.2) {   // strieľa z diaľky
+      if (!p.action && p.stun <= 0) { p.facing = Math.atan2(best.x - p.x, best.z - p.z); if (Math.random() < 0.55) this.startAttack(p, 'punch'); }
+      p.keys = 0; return;
+    }
+    let dx = goal.x - p.x, dz = goal.z - p.z;
     const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
     if (Math.random() < 0.08) ai.strafe = (Math.random() - 0.5) * 1.6;
     { const ox = dx; dx += -dz * ai.strafe * 0.4; dz += ox * ai.strafe * 0.4; }
@@ -318,7 +466,7 @@
       }
     }
     let k = 0;
-    if (bd > 1.5) {
+    if (goal !== best || bd > 1.5) {
       if (dx > 0.3) k |= 8; if (dx < -0.3) k |= 4;
       if (dz > 0.3) k |= 2; if (dz < -0.3) k |= 1;
     } else if (!p.action && p.stun <= 0) {
@@ -349,6 +497,7 @@
     p.inv = Math.max(0, p.inv - dt);
     p.stun = Math.max(0, p.stun - dt);
     p.superCd = Math.max(0, p.superCd - dt);
+    for (const k in p.pw) if (p.pw[k] > 0) p.pw[k] = Math.max(0, p.pw[k] - dt);
     const k = p.keys;
     let mx = ((k & 8) ? 1 : 0) - ((k & 4) ? 1 : 0), mz = ((k & 2) ? 1 : 0) - ((k & 1) ? 1 : 0);
     const ml = Math.hypot(mx, mz);
@@ -359,7 +508,7 @@
     if (p.jumpReq > 0) {
       p.jumpReq -= dt;
       if (free && p.onGround && !p.blocking) {
-        p.vy = JUMP; p.onGround = false; p.jumpReq = 0;
+        p.vy = JUMP * (p.pw.speed > 0 ? 1.15 : 1); p.onGround = false; p.jumpReq = 0;
         this.ev({ e: 'jump', id: p.id });
       }
     }
@@ -369,7 +518,7 @@
       const fr = Math.exp(-dt * (p.onGround ? 5 * this.map.slip : 0.8));
       p.vx *= fr; p.vz *= fr;
     } else {
-      let sp = SPEED;
+      let sp = SPEED * (p.pw.speed > 0 ? 1.5 : 1);
       if (p.blocking) sp = 2.2;
       if (p.action) sp *= 0.25;
       const acc = (p.onGround ? 55 * this.map.slip : 22) * dt;
@@ -415,7 +564,9 @@
     if (p.action) {
       p.actionT += dt;
       const d = ATK[p.action];
-      if (p.actionT >= d.hit && (d.hitEnd ? p.actionT <= d.hitEnd : !p.hitDone)) {
+      if (d.proj) {
+        if (p.actionT >= d.hit && !p.hitDone) { this.fire(p, d.proj); p.hitDone = true; }
+      } else if (p.actionT >= d.hit && (d.hitEnd ? p.actionT <= d.hitEnd : !p.hitDone)) {
         this.hits(p, d);
         if (!d.hitEnd) p.hitDone = true;
         if (p.action === 'super' && !p.hopped) { p.vy = 7; p.onGround = false; p.hopped = true; }
@@ -442,6 +593,8 @@
     if (this.phase !== 'fight' && this.phase !== 'lobby') return;   // v čakárni sa dá rozcvičiť; počas odpočtu, prestávky a výsledkov všetci stoja
     for (const p of this.players.values()) if (p.bot) this.botThink(p, dt);
     for (const p of this.players.values()) this.updatePlayer(p, dt);
+    this.updateProj(dt);
+    this.updateItems(dt);
     // postavičky sa navzájom odtláčajú
     const arr = [...this.players.values()].filter(p => !p.dead);
     for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) {
@@ -460,16 +613,19 @@
     const p = [], r = [];
     for (const q of this.players.values()) {
       p.push([q.id, r2(q.x), r2(q.y), r2(q.z), r2(q.facing), q.hp, q.action || '', q.seq,
-        q.stun > 0 ? 1 : 0, q.blocking ? 1 : 0, q.dead ? 1 : 0, q.inv > 0 ? 1 : 0, q.superCd <= 0 ? 1 : 0]);
+        q.stun > 0 ? 1 : 0, q.blocking ? 1 : 0, q.dead ? 1 : 0, q.inv > 0 ? 1 : 0, q.superCd <= 0 ? 1 : 0,
+        q.weapon ? ITEM_TYPES.indexOf(q.weapon) + 1 : 0, q.ammo, (q.pw.speed > 0 ? 1 : 0) | (q.pw.shield > 0 ? 2 : 0) | (q.pw.power > 0 ? 4 : 0)]);
       r.push({ id: q.id, name: q.name, hero: q.hero, kos: q.kos, deaths: q.deaths, bot: q.bot ? 1 : 0 });
     }
-    const out = { t: 's', p: p, r: r, ev: this.events, g: { ph: this.phase, own: this.ownerId, lb: this.lobbyMode ? 1 : 0, t: r2(Math.max(0, this.phaseT)), r: this.round, n: ROUNDS, map: this.mapIdx, res: this.phase === 'end' ? this.results : null },
+    const it = this.items.map(i => [i.id, ITEM_TYPES.indexOf(i.t), r2(i.x), r2(i.y), r2(i.z), i.landed ? 1 : 0, i.landed && i.life < 3 ? 1 : 0]);
+    const pr = this.proj.map(b => [b.id, b.t === 'rocket' ? 1 : 0, r2(b.x), r2(b.y), r2(b.z), r2(b.f)]);
+    const out = { t: 's', p: p, r: r, ev: this.events, it: it, pr: pr, g: { ph: this.phase, own: this.ownerId, lb: this.lobbyMode ? 1 : 0, t: r2(Math.max(0, this.phaseT)), r: this.round, n: ROUNDS, map: this.mapIdx, res: this.phase === 'end' ? this.results : null },
       pz: this.pause ? { n: this.pause.name, c: r2(Math.max(0, this.pause.c)) } : null };
     this.events = [];
     return out;
   };
 
-  const API = { Game, MAPS, ATK, ROUNDS, ROUND_TIME, MAX_PLAYERS, groundAt, onFloor };
+  const API = { Game, MAPS, ATK, ROUNDS, ROUND_TIME, MAX_PLAYERS, ITEMS, ITEM_TYPES, groundAt, onFloor, mapBounds };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.KH = API;
 })(typeof window !== 'undefined' ? window : this);

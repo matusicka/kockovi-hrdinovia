@@ -50,6 +50,19 @@ HRDINOVIA
   Ľadová Strela   – biely hrdina s ľadovým hľadím
   Každého hrdinu môže mať naraz iba jeden hráč.
 
+ZBRANE A SUPERSCHOPNOSTI (padajú z neba na padáku)
+  Kde predmet dopadne, vidíš tieň na zemi. Zoberieš ho tak, že cez neho prejdeš.
+  Zbraň použiješ úderom (J / tlačidlo ÚDER). Keď sa minie, bojuješ znova päsťami.
+  Pri K.O. o zbraň prídeš.
+    🔨 Kladivo ........ silný úder zhora, odhodí ďaleko (8 úderov)
+    ⚔️ Svetelný meč ... rýchle seky so širokým dosahom (12 sekov)
+    🔫 Kockomet ....... strieľa kocky na diaľku (12 striel)
+    🚀 Raketomet ...... raketa vybuchne a zasiahne všetkých okolo (3 rakety)
+    ⚡ Rýchlosť ....... rýchlejší beh a vyšší skok na 8 s
+    🛡️ Štít ........... 6 s ťa nič nezraní
+    💪 Supersila ...... 8 s silnejšie údery aj zbrane
+    ❤️ Lekárnička ..... +40 životov
+
 OVLÁDANIE
   W A S D / šípky ...... pohyb
   Medzerník ............ skok
@@ -68,7 +81,7 @@ KOMBÁ (kombinácie kláves)
 
 PRAVIDLÁ
   • Hra má 3 KOLÁ, každé trvá 30 SEKÚND a hrá sa na INEJ MAPE:
-      1. kolo – Kocková aréna  (zelená aréna s vežami)
+      1. kolo – Kocková aréna  (veľká zelená aréna s vežami)
       2. kolo – Ľadový ostrov  (ľad sa šmýka – ťažko sa zastavuje!)
       3. kolo – Lávový hrad    (v strede je lávová diera)
   • Pred každým kolom je odpočet 3-2-1, po kole krátka tabuľka poradia.
