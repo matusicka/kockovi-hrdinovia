@@ -116,7 +116,7 @@
   .field { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
   .field label { font-weight: 800; }
   .field input { flex: 1; font: inherit; font-size: 16px; padding: 8px 10px; border: 3px solid var(--ink); border-radius: 8px; }
-  .heroes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .heroes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
   .hero { border: 3px solid var(--ink); border-radius: 12px; padding: 0 0 8px; background: #fff; cursor: pointer; text-align: center; overflow: hidden; transition: transform .1s; font: inherit; }
   .hero:hover:not([disabled]) { transform: translateY(-3px); }
   .hero.sel { outline: 4px solid var(--yellow); outline-offset: 2px; transform: translateY(-3px); }
@@ -222,7 +222,7 @@
   body.touch .heroes { gap: 6px; }
   body.touch .hero { border-width: 2px; border-radius: 9px; padding-bottom: 4px; }
   @media (orientation: landscape) {
-    body.touch .heroes { grid-template-columns: repeat(4, 1fr); }
+    body.touch .heroes { grid-template-columns: repeat(5, 1fr); }
     body.touch .panel { width: min(540px, 100%); }
   }
   @media (orientation: landscape) and (max-height: 400px) {
@@ -262,7 +262,7 @@
     .keys { margin-top: 8px; }
   }
   @media (max-width: 720px) {
-    .heroes { grid-template-columns: repeat(2, 1fr); }
+    .heroes { grid-template-columns: repeat(3, 1fr); }
     .title { font-size: 32px; }
     #hud { gap: 4px; } .card { width: 23vw; } .card .hd span:last-child { display: none; }
   }
@@ -359,6 +359,8 @@ const HEROES = [
     torso: '#6C6E68', hips: '#3A3A3A', legs: '#3A3A3A', arms: '#6C6E68', hands: '#3A3A3A', head: '#A0A5A9', cape: null, scale: 1.08, debris: ['#6C6E68', '#3A3A3A', '#FF7A00'] },
   { name: 'Ľadová Strela', desc: 'Chladná hlava a ľadovo rýchly kop.', col: '#1E9FB5',
     torso: '#F4F4F4', hips: '#36AEBF', legs: '#36AEBF', arms: '#9BD3EA', hands: SKIN, head: SKIN, cape: null, debris: ['#F4F4F4', '#36AEBF', '#9BD3EA'] },
+  { name: 'Hviezdna Iskra', desc: 'Odvážna hrdinka s hviezdnou silou.', col: '#C8418A',
+    torso: '#D05098', hips: '#F2CD37', legs: '#7A3FA0', arms: '#D05098', hands: SKIN, head: SKIN, cape: '#F49AC1', debris: ['#D05098', '#7A3FA0', '#F2CD37'] },
 ];
 
 // ================= MINI 3D ENGINE (WebGL) =================
@@ -647,9 +649,13 @@ function buildFig(h) {
     b.box(0.1, 0.52, E, 0.03, 0.3, 0.02, '#FF7A00', { rz: -0.5 });
     b.box(0.02, 0.36, E, 0.03, 0.2, 0.02, '#FFB000', { rz: 0.9 });
     b.box(0, 0.72, E, 0.18, 0.03, 0.02, '#FF7A00');
-  } else { // ľad – snehová vločka
+  } else if (h === 3) { // ľad – snehová vločka
     for (const a of [0, 1.047, 2.094]) b.box(0, 0.58, E, 0.045, 0.36, 0.02, '#36AEBF', { rz: a });
     b.cyl(0, 0.58, E + 0.005, 0.05, 0.02, 10, '#F4F4F4', 'z');
+  } else { // Hviezdna Iskra – zlatá hviezda a sukienka
+    for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; b.box(Math.sin(a) * 0.075, 0.6 + Math.cos(a) * 0.075, E, 0.1, 0.13, 0.02, '#F2CD37', { taper: 0.05, rz: -a }); }
+    b.cyl(0, 0.6, E, 0.06, 0.02, 5, '#F2CD37', 'z');
+    b.box(0, -0.1, 0, 0.86, 0.3, 0.5, '#F49AC1', { taper: 0.88, taperZ: 0.85 });
   }
   P.body = b.mesh();
   const arm = new Geo().box(0, -0.2, 0, 0.2, 0.46, 0.24, H.arms).cyl(0, -0.48, 0.04, 0.1, 0.14, 10, H.hands);
@@ -683,11 +689,26 @@ function buildFig(h) {
     hd.cyl(0, 0.36, 0, 0.31, 0.34, 8, '#595D60');
     hd.box(0, 0.27, 0.29, 0.38, 0.06, 0.04, '#FF7A00');
     hd.box(0, 0.56, 0, 0.12, 0.08, 0.5, '#595D60');
-  } else {
+  } else if (h === 3) {
     face('#111111');
     hd.cyl(0, 0.34, 0, 0.305, 0.36, 18, '#F4F4F4');
     hd.box(0, 0.26, 0.26, 0.46, 0.13, 0.1, '#3DE0F5');
     hd.box(0, 0.58, -0.02, 0.06, 0.16, 0.44, '#36AEBF');
+  } else {   // Hviezdna Iskra – dlhé vlasy, mihalnice, čelenka s hviezdou
+    for (const s of [-1, 1]) {
+      hd.box(s * 0.09, 0.25, 0.27, 0.05, 0.08, 0.04, '#111111');
+      hd.box(s * 0.125, 0.3, 0.268, 0.045, 0.02, 0.04, '#111111', { rz: s * 0.6 });
+      hd.box(s * 0.15, 0.17, 0.27, 0.05, 0.025, 0.035, '#F49AC1');
+    }
+    hd.box(0, 0.12, 0.275, 0.1, 0.03, 0.035, '#C8418A');
+    hd.box(0, 0.105, 0.272, 0.06, 0.02, 0.035, '#C8418A');
+    const hair = '#E8A93A';
+    hd.cyl(0, 0.41, 0, 0.31, 0.2, 18, hair);
+    hd.box(0, 0.12, -0.16, 0.62, 0.66, 0.24, hair);
+    for (const s of [-1, 1]) hd.box(s * 0.27, 0.2, 0.02, 0.1, 0.5, 0.3, hair);
+    hd.box(-0.05, 0.43, 0.22, 0.5, 0.1, 0.14, hair, { rz: 0.12 });
+    hd.cyl(0, 0.5, 0, 0.315, 0.05, 18, '#D05098');
+    for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; hd.box(Math.sin(a) * 0.05, 0.6 + Math.cos(a) * 0.05, 0.27, 0.07, 0.09, 0.03, '#F2CD37', { taper: 0.05, rz: -a }); }
   }
   P.head = hd.mesh();
   if (H.cape) P.cape = new Geo().box(0, -0.46, -0.02, 0.62, 0.92, 0.04, H.cape, { taper: 0.75 }).mesh();
@@ -887,7 +908,7 @@ function startLocal() {
       if (o.t === 'join') {
         const p = game.addPlayer(o.name, o.hero, false);
         const botNames = ['Robo-Kocka', 'Robo-Tehla', 'Robo-Plôška'];
-        game.freeHeroes().forEach((h, i) => game.addPlayer(botNames[i], h, true));
+        game.freeHeroes().slice(0, 3).forEach((h, i) => game.addPlayer(botNames[i], h, true));
         onMsg({ t: 'welcome', id: p.id });
       } else if (o.t === 'in' && myId) game.input(myId, o.k);
       else if (o.t === 'act' && myId) game.action(myId, o.a);
@@ -1270,7 +1291,7 @@ function frame(ts) {
   } else {
     // žiadni hráči – ukáž všetkých hrdinov v strede arény
     HEROES.forEach((_, i) => {
-      const a = i / 4 * Math.PI * 2 + 0.785;
+      const a = i / HEROES.length * Math.PI * 2 + 0.785;
       const ds = { x: Math.sin(a) * 1.8, y: 0, z: Math.cos(a) * 1.8, f: a, speed: 0, phase: 0, action: '', actStart: 0, ground: 0 };
       const q = poseFor(ds, now);
       if (i === 0) { q.armR = -3.0; } if (i === 2) { q.armL = -1.4; q.armR = -1.4; } if (i === 3) { q.legR = -0.6 + Math.sin(now * 3) * 0.3; }
@@ -1551,7 +1572,7 @@ function startRoomHost(name, hero) {
         const h = k.hero | 0;
         if (humans() >= 4) { rej[p.peer] = 'full'; continue; }
         if (bot) { game.removePlayer(bot.id); bot = null; }
-        if (h < 0 || h > 3 || [...game.players.values()].some(q => q.hero === h)) { rej[p.peer] = 'taken'; manageBot(); continue; }
+        if (h < 0 || h >= HEROES.length || [...game.players.values()].some(q => q.hero === h)) { rej[p.peer] = 'taken'; manageBot(); continue; }
         delete rej[p.peer];
         id = game.addPlayer(cleanName(k.name) || 'Hráč', h, false).id;
         byPeer.set(p.peer, id); lastQ.set(p.peer, 0); manageBot();

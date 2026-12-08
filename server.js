@@ -96,7 +96,7 @@ function onConnection(c) {
     if (m.t === 'join') {
       if (c.player) return;
       const hero = m.hero | 0;
-      if (hero < 0 || hero > 3) return;
+      if (hero < 0 || hero > 4) return;   // 5 hrdinov (0–4)
       if (humans() >= KH.MAX_PLAYERS) { c.send({ t: 'err', msg: 'Hra je plná – môžu hrať maximálne 4 hráči.' }); return; }
       if (bot && humans() >= 1) { game.removePlayer(bot.id); bot = null; }
       if (bot && bot.hero === hero) { game.removePlayer(bot.id); bot = null; }

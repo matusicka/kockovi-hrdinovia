@@ -48,6 +48,7 @@ HRDINOVIA
   Nočná Sova      – fialový nočný lovec so zlatými očami
   Kamenný Titan   – kamenný kolos s lávovými puklinami
   Ľadová Strela   – biely hrdina s ľadovým hľadím
+  Hviezdna Iskra  – odvážna hrdinka s dlhými vlasmi, hviezdou a ružovým plášťom
   Každého hrdinu môže mať naraz iba jeden hráč.
 
 ZBRANE A SUPERSCHOPNOSTI (padajú z neba na padáku)

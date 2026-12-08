@@ -132,7 +132,7 @@
 
   G.freeHeroes = function () {
     const used = new Set([...this.players.values()].map(p => p.hero));
-    return [0, 1, 2, 3].filter(h => !used.has(h));
+    return [0, 1, 2, 3, 4].filter(h => !used.has(h));
   };
 
   G.addPlayer = function (name, hero, bot) {
@@ -141,6 +141,8 @@
       keys: 0, jumpReq: 0, seq: 0, superCd: 0, lastAtk: null, lastAtkEnd: -9, buffer: null,
       lastHit: 0, lastHitT: -99, ai: { t: 0, blockT: 0, strafe: 0 },
     };
+    const usedSlots = new Set([...this.players.values()].map(q => q.slot));   // štartové miesto 0–3
+    p.slot = [0, 1, 2, 3].find(i => !usedSlots.has(i)); if (p.slot === undefined) p.slot = 0;
     this.respawn(p);
     this.players.set(p.id, p);
     this.ev({ e: 'join', id: p.id, name: p.name });
@@ -195,7 +197,7 @@
   };
 
   G.respawn = function (p) {
-    const s = this.map.spawns[p.hero] || this.map.spawns[0];
+    const s = this.map.spawns[p.slot] || this.map.spawns[0];
     p.x = s[0]; p.z = s[1]; p.y = 0.01; p.vx = p.vy = p.vz = 0;
     p.hp = 100; p.dead = false; p.action = null; p.actionT = 0; p.stun = 0; p.inv = 1.5;
     p.onGround = true; p.blocking = false; p.buffer = null;
